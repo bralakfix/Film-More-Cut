@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.deflicker",
+  "name": "Quitar parpadeo",
+  "description": "Iguala el brillo entre fotogramas seguidos (luces fluorescentes, timelapse). Solo se ve al exportar.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.deflicker"
+  ],
+  "dependencies": [
+    "filter.deflicker"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "size": {
+        "type": "integer",
+        "title": "Fotogramas que se promedian",
+        "minimum": 2,
+        "maximum": 129,
+        "default": 9
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "deflicker=size={size}:mode=am",
+    "preview_shader": "passthrough.glsl",
+    "alpha": false,
+    "preview": "none"
+  },
+  "tests": [],
+  "permissions": []
+}

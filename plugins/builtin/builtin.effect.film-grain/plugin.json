@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.film-grain",
+  "name": "Grano de película",
+  "description": "Ruido fino que cambia en cada fotograma, como el grano de la película. No es generativo: es ruido temporal de FFmpeg.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.film-grain"
+  ],
+  "dependencies": [
+    "filter.noise"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "integer",
+        "title": "Intensidad",
+        "minimum": 1,
+        "maximum": 40,
+        "default": 12
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "format=yuva420p,noise=c0s={amount}:c0f=t+u",
+    "preview_shader": "grain.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

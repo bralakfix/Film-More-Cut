@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-rec-hud",
+  "name": "Sticker: visor REC de cámara",
+  "description": "Superposición de visor de grabación con indicador REC luminoso y marco de encuadre.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-rec-hud"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta de estado",
+        "maxLength": 20,
+        "default": "REC"
+      },
+      "dot_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del indicador",
+        "default": "#ef4444"
+      },
+      "hud_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de guías",
+        "default": "#ffffff"
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

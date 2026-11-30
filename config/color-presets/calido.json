@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "calido",
+  "name": "Cálido",
+  "description": "Luz de tarde: un poco más de calor y contraste suave.",
+  "color": {
+    "temperature": 25,
+    "tint": 5,
+    "contrast": 8,
+    "saturation": 6
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "name": "Sticker: etiqueta Nuevo",
+  "nodes": [
+    {
+      "id": "new-pill",
+      "type": "shape",
+      "shape": "rect",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "width_frac": 0.24,
+      "height": 0.11,
+      "radius": 0.025,
+      "rotation": -6,
+      "fill": {
+        "$param": "bg_color"
+      },
+      "stroke": {
+        "color": {
+          "$param": "accent_color"
+        },
+        "width": 0.007
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.2
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-text",
+      "type": "text",
+      "text": {
+        "$param": "label"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.056,
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "rotation": -6,
+      "align": "center",
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.2
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.18
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "sacudida-giro",
+  "name": "Sacudida de giro",
+  "description": "Pequeñas rotaciones rápidas alternadas que llaman la atención.",
+  "kind": "loop",
+  "default_duration": 0.8,
+  "tracks": {
+    "rotation": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.2,
+        "v": 3.5,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.4,
+        "v": -3.5,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.6,
+        "v": 2.0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.8,
+        "v": -2.0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

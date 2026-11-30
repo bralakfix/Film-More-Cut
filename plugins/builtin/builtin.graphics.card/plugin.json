@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.card",
+  "name": "Tarjeta",
+  "description": "Tarjeta con título y texto, para una definición o un dato.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.card"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "format": "text",
+        "title": "Título",
+        "maxLength": 50,
+        "default": "Título de la tarjeta"
+      },
+      "body": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 160,
+        "default": "Aquí va una explicación breve."
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "panel": {
+        "type": "string",
+        "format": "color",
+        "title": "Fondo",
+        "default": "#101827"
+      },
+      "accent": {
+        "type": "string",
+        "format": "color",
+        "title": "Acento",
+        "default": "#1a73e8"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Texto",
+        "default": "#ffffff"
+      },
+      "x": {
+        "type": "number",
+        "title": "Centro horizontal",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Centro vertical",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

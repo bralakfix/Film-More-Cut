@@ -1,0 +1,31 @@
+{
+  "id": "deslizar-y-ocultar",
+  "name": "Deslizar y ocultar",
+  "description": "El clip se desplaza ligeramente a la derecha mientras se desvanece.",
+  "kind": "out",
+  "default_duration": 0.5,
+  "tracks": {
+    "x": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_cubic"
+      },
+      {
+        "u": 1,
+        "v": 0.25
+      }
+    ],
+    "opacity": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

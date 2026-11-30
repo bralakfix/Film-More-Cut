@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.denoise",
+  "name": "Reducir ruido",
+  "description": "Quita el grano y el ruido de vídeos grabados con poca luz, comparando cada fotograma con los de al lado. Solo se ve al exportar.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.denoise"
+  ],
+  "dependencies": [
+    "filter.hqdn3d"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "spatial": {
+        "type": "number",
+        "title": "Dentro de cada fotograma",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 6
+      },
+      "temporal": {
+        "type": "number",
+        "title": "Entre fotogramas (más alto: más limpio, pero deja estela en lo que se mueve)",
+        "minimum": 0,
+        "maximum": 30,
+        "default": 12
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "hqdn3d=luma_spatial={spatial}:luma_tmp={temporal}",
+    "preview_shader": "passthrough.glsl",
+    "alpha": false,
+    "preview": "none"
+  },
+  "tests": [],
+  "permissions": []
+}

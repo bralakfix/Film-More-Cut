@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-starburst",
+  "name": "Sticker: destello estelar",
+  "description": "Destello radial animado con rayos cruzados y giro suave para resaltar elementos.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-starburst"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del destello",
+        "default": "#fde047"
+      },
+      "core_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del núcleo",
+        "default": "#ffffff"
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición X",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.78
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición Y",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.25
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "celular-natural",
+  "name": "Celular · natural",
+  "description": "Punto de partida para videos de teléfono: contraste y saturación moderados (el procesamiento de los móviles suele exagerarlos).",
+  "color": {
+    "contrast": -6,
+    "saturation": -8,
+    "highlights": -8
+  },
+  "camera": {
+    "make": "Apple"
+  }
+}

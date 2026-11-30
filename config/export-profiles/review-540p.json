@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "review-540p",
+  "name": "Revisión rápida 540p",
+  "description": "Baja resolución y calidad para revisar el montaje con rapidez (no para publicar).",
+  "width": 960,
+  "height": 540,
+  "fps": null,
+  "encoder": "libx264",
+  "quality": "low",
+  "bitrate_kbps": null,
+  "fit": "contain",
+  "audio_bitrate_kbps": 128,
+  "container": "mp4"
+}

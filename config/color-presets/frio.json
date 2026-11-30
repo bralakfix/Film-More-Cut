@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "frio",
+  "name": "Frío",
+  "description": "Tono azulado y limpio.",
+  "color": {
+    "temperature": -25,
+    "tint": -4,
+    "contrast": 6,
+    "saturation": -4
+  }
+}

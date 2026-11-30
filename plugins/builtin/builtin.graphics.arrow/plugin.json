@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.arrow",
+  "name": "Flecha",
+  "description": "Flecha que se dibuja desde un punto hacia otro para señalar algo.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.arrow"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color",
+        "default": "#ff3b30"
+      },
+      "x": {
+        "type": "number",
+        "title": "Origen horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.3
+      },
+      "y": {
+        "type": "number",
+        "title": "Origen vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.65
+      },
+      "dx": {
+        "type": "number",
+        "title": "Largo horizontal",
+        "minimum": -1.5,
+        "maximum": 1.5,
+        "default": 0.3
+      },
+      "dy": {
+        "type": "number",
+        "title": "Largo vertical",
+        "minimum": -1,
+        "maximum": 1,
+        "default": -0.2
+      },
+      "thickness": {
+        "type": "number",
+        "title": "Grosor",
+        "minimum": 0.003,
+        "maximum": 0.03,
+        "default": 0.01
+      },
+      "head": {
+        "type": "number",
+        "title": "Punta",
+        "minimum": 0.01,
+        "maximum": 0.15,
+        "default": 0.05
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

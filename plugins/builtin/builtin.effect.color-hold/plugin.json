@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.color-hold",
+  "name": "Color aislado",
+  "description": "Conserva un color elegido y pasa el resto de la imagen a blanco y negro.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.color-hold"
+  ],
+  "dependencies": [
+    "filter.colorhold"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color conservado",
+        "default": "#ff3b30"
+      },
+      "similarity": {
+        "type": "number",
+        "title": "Parecido",
+        "minimum": 0.01,
+        "maximum": 0.6,
+        "default": 0.2
+      },
+      "blend": {
+        "type": "number",
+        "title": "Suavizado",
+        "minimum": 0.0,
+        "maximum": 0.5,
+        "default": 0.1
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "colorhold=color={color}:similarity={similarity}:blend={blend}",
+    "preview_shader": "color-hold.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

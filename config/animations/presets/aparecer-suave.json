@@ -1,0 +1,20 @@
+{
+  "id": "aparecer-suave",
+  "name": "Aparecer suave",
+  "description": "El clip aparece gradualmente desde la transparencia sin desplazarse.",
+  "kind": "in",
+  "default_duration": 0.5,
+  "tracks": {
+    "opacity": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_out"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

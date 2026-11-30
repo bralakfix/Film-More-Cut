@@ -1,0 +1,1 @@
+vec4 effect(vec2 uv) { vec4 s = src(uv); vec3 c = vec3(dot(s.rgb, vec3(.393, .769, .189)), dot(s.rgb, vec3(.349, .686, .168)), dot(s.rgb, vec3(.272, .534, .131))); return vec4(clamp(c, 0.0, 1.0), s.a); }

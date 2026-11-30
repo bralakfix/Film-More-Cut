@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "name": "Título",
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": {
+        "$param": "size"
+      },
+      "x": 0.5,
+      "y": {
+        "$param": "y"
+      },
+      "align": "center",
+      "max_width_frac": 0.86,
+      "shadow": {
+        "color": {
+          "$param": "shadow"
+        },
+        "blur": 0.012,
+        "dx": 0,
+        "dy": 0.004
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ],
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.94
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 1,
+            "ease": "ease_out_cubic"
+          }
+        ]
+      }
+    }
+  ]
+}

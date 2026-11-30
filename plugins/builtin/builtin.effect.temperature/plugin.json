@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.temperature",
+  "name": "Temperatura Kelvin",
+  "description": "Ajusta la temperatura de color en grados Kelvin (cálido o frío).",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.temperature"
+  ],
+  "dependencies": [
+    "filter.colortemperature"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "temperature": {
+        "type": "number",
+        "title": "Temperatura (K)",
+        "minimum": 2000,
+        "maximum": 12000,
+        "default": 6500
+      },
+      "mix": {
+        "type": "number",
+        "title": "Mezcla",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 1.0
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "colortemperature=temperature={temperature}:mix={mix}",
+    "preview_shader": "temperature.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

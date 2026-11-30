@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "cine",
+  "name": "Cine",
+  "description": "Sombras levantadas, contraste firme y tonos algo cálidos.",
+  "color": {
+    "temperature": 8,
+    "contrast": 24,
+    "saturation": -8,
+    "shadows": 18,
+    "highlights": -14,
+    "curve": [
+      [
+        0,
+        0.02
+      ],
+      [
+        0.25,
+        0.2
+      ],
+      [
+        0.75,
+        0.82
+      ],
+      [
+        1,
+        0.98
+      ]
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "clase",
+  "name": "Clase o curso en línea",
+  "description": "Lección grabada: explicaciones largas, subtítulos legibles, pausas acortadas y resúmenes en tarjetas.",
+  "version": "1.0.0",
+  "tone": "Didáctico y paciente. Cada idea con su tiempo.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "balanced",
+    "min_pause_s": 1.0
+  },
+  "captions": {
+    "preset": "caja-oscura"
+  },
+  "audio": {
+    "loudness_lufs": -16,
+    "duck_db": -18,
+    "denoise_db": 10
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 6,
+    "ken_burns": false,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.4
+    }
+  },
+  "graphics": {
+    "accent": "#0284c7",
+    "text_color": "#ffffff",
+    "panel": "#0c1a2b",
+    "font": "Lato"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 3.0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "builtin.transition.wipedown",
+  "name": "Cortinilla hacia abajo",
+  "description": "El siguiente clip entra por arriba como una cortinilla.",
+  "version": "1.0.0",
+  "type": "transition",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "transition.wipedown"
+  ],
+  "dependencies": [
+    "filter.xfade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "video"
+    },
+    {
+      "name": "b",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "xfade=transition=wipedown:duration={duration}",
+    "preview_shader": "wipedown.glsl",
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-word-cascade",
+  "name": "Texto: cascada por palabras",
+  "description": "Tres palabras o líneas cortas que aparecen y desaparecen de forma escalonada.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-word-cascade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "word_1": {
+        "type": "string",
+        "format": "text",
+        "title": "Primera palabra",
+        "maxLength": 40,
+        "default": "CREA"
+      },
+      "word_2": {
+        "type": "string",
+        "format": "text",
+        "title": "Segunda palabra",
+        "maxLength": 40,
+        "default": "EDITA"
+      },
+      "word_3": {
+        "type": "string",
+        "format": "text",
+        "title": "Tercera palabra",
+        "maxLength": 40,
+        "default": "PUBLICA"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color principal",
+        "default": "#ffffff"
+      },
+      "highlight": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de cierre",
+        "default": "#f97316"
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño",
+        "minimum": 0.05,
+        "maximum": 0.16,
+        "default": 0.085
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

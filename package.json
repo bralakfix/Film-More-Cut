@@ -1,0 +1,17 @@
+{
+  "name": "claude-edicion",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Editor de video inteligente con IA local",
+  "workspaces": [
+    "app/ui",
+    "app/desktop"
+  ],
+  "scripts": {
+    "gen:types": "npm -w app/ui run gen:types",
+    "dev:ui": "npm -w app/ui run dev",
+    "build": "npm -w app/ui run build && npm -w app/desktop run build",
+    "test": "npm -w app/ui run test && npm -w app/ui run typecheck",
+    "start": "npm -w app/desktop run start"
+  }
+}

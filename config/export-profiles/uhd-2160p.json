@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "uhd-2160p",
+  "name": "4K UHD 2160p (16:9)",
+  "description": "3840×2160. Con la CPU actual es lento; la codificación por GPU acelera mucho este perfil.",
+  "width": 3840,
+  "height": 2160,
+  "fps": null,
+  "encoder": "libx264",
+  "quality": "medium",
+  "bitrate_kbps": null,
+  "fit": "contain",
+  "audio_bitrate_kbps": 192,
+  "container": "mp4"
+}

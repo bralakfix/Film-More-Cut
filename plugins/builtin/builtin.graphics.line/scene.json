@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "name": "Línea",
+  "nodes": [
+    {
+      "id": "line",
+      "type": "shape",
+      "shape": "line",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "dx": {
+        "$param": "dx"
+      },
+      "dy": {
+        "$param": "dy"
+      },
+      "stroke": {
+        "color": {
+          "$param": "color"
+        },
+        "width": {
+          "$param": "thickness"
+        }
+      },
+      "keys": {
+        "draw": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 1,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

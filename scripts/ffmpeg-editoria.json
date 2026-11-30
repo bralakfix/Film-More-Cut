@@ -1,0 +1,25 @@
+{
+  "_descripcion": "FFmpeg del editor. Única fuente de verdad para fetch-tools.ps1 y cambiar-ffmpeg.ps1. Detalle: docs/LICENCIAS.md y docs/auditoria-beta/ETAPA4-VARIANTE-WIN64-EDITORIA.md.",
+  "editoria": {
+    "descripcion": "Compilación propia win64-editoria-8.1 (scripts de BtbN/FFmpeg-Builds 63ac3265 adaptados), GPL v3, enlace estático",
+    "version": "n8.1.3-34-ga35157abb9",
+    "version_completa": "n8.1.3-34-ga35157abb9-20261108",
+    "ffmpeg_repositorio": "https://github.com/FFmpeg/FFmpeg.git",
+    "ffmpeg_commit": "a35157abb96167fd7308edc92b55408d5bb084b0",
+    "zip": "build/ffmpeg-editoria/artefactos/ffmpeg-n8.1.3-34-ga35157abb9-win64-editoria-8.1.zip",
+    "zip_sha256": "510e152653ce2f589320ba87ce24d93ce30107e8a5ef01b79eb0f72ddb00a72c",
+    "fuente": "build/ffmpeg-editoria/artefactos/ffmpeg-n8.1.3-34-ga35157abb9-win64-editoria-8.1-fuente",
+    "ffmpeg_sha256": "4227b382237e62ee5a00d1941d90f847195b6ccee55e043a221e2ca75eb4ef4e",
+    "ffprobe_sha256": "f742b863d976c85cc1aba9c574b58bdb4507c4e15e6cbe994f6fcdc43a4f27e7",
+    "license_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  "anterior": {
+    "descripcion": "Build de BtbN/FFmpeg-Builds (win64-gpl, rama 8.1), la que usaba el editor hasta la ETAPA 6; se conserva para volver atrás",
+    "version": "n8.1.3-18-g46d899d7a0",
+    "version_completa": "n8.1.3-18-g46d899d7a0-20261020",
+    "ffmpeg_sha256": "b92e8ddcf60094847918fb50bfc2a8606cc322507a7232472f5d7822747b3da6",
+    "ffprobe_sha256": "1c1b6ecf66e247ff8e1b3adef2a40c746cb3a5380b0970c19dde62c7a35061a6",
+    "ffplay_sha256": "6d9aaa230fae721a3e651e3bf498a033aec0b1f8cdd4a503a8fde8e2037df31b",
+    "license_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  }
+}

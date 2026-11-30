@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "builtin.transition.wiperight",
+  "name": "Cortinilla a la derecha",
+  "description": "El siguiente clip entra por la izquierda como una cortinilla.",
+  "version": "1.0.0",
+  "type": "transition",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "transition.wiperight"
+  ],
+  "dependencies": [
+    "filter.xfade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "video"
+    },
+    {
+      "name": "b",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "xfade=transition=wiperight:duration={duration}",
+    "preview_shader": "wiperight.glsl",
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

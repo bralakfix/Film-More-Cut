@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "presentacion",
+  "name": "Presentación o webinar",
+  "description": "Diapositivas con orador: ritmo pausado, subtítulos sobrios y cifras destacadas.",
+  "version": "1.0.0",
+  "tone": "Profesional y sereno. Las cifras y los títulos se muestran con calma.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "conservative",
+    "min_pause_s": 1.5,
+    "keep_pause_s": 0.5
+  },
+  "captions": {
+    "preset": "minimalista"
+  },
+  "audio": {
+    "loudness_lufs": -16,
+    "duck_db": -18,
+    "denoise_db": 8
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 6,
+    "ken_burns": false,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.5
+    }
+  },
+  "graphics": {
+    "accent": "#2563eb",
+    "text_color": "#ffffff",
+    "panel": "#0b1220",
+    "font": "Open Sans"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 3.0
+  }
+}

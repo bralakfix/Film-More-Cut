@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "corporativo",
+  "name": "Corporativo o institucional",
+  "description": "Comunicación de empresa: limpio, sobrio, sin efectos llamativos y con sonoridad de televisión.",
+  "version": "1.0.0",
+  "tone": "Formal y pulcro. Sin adornos innecesarios.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "conservative",
+    "min_pause_s": 1.2,
+    "keep_pause_s": 0.4
+  },
+  "captions": {
+    "preset": "minimalista"
+  },
+  "audio": {
+    "loudness_lufs": -23,
+    "duck_db": -18,
+    "denoise_db": 10
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 5,
+    "ken_burns": false,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.5
+    }
+  },
+  "graphics": {
+    "accent": "#0f766e",
+    "text_color": "#ffffff",
+    "panel": "#0f172a",
+    "font": "Open Sans"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 3.0
+  }
+}

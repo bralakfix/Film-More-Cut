@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-wave-arc",
+  "name": "Texto: arco ondulante",
+  "description": "Titular que despliega su curvatura en arco con transición suave.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-wave-arc"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 70,
+        "default": "MOVIMIENTO EN ARCO"
+      },
+      "curve": {
+        "type": "number",
+        "title": "Curvatura final",
+        "minimum": -0.8,
+        "maximum": 0.8,
+        "default": 0.35
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color",
+        "default": "#38bdf8"
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño",
+        "minimum": 0.04,
+        "maximum": 0.18,
+        "default": 0.085
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "default": 0.48
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

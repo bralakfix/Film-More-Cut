@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "accion-cam",
+  "name": "Cámara de acción",
+  "description": "Reduce la saturación y recupera los cielos típicos de las cámaras de acción.",
+  "color": {
+    "saturation": -12,
+    "highlights": -15,
+    "contrast": 6
+  },
+  "camera": {
+    "make": "GoPro"
+  }
+}

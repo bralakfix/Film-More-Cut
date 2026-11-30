@@ -1,0 +1,10 @@
+{
+  "id": "latido",
+  "name": "Latido",
+  "description": "El clip se amplía un poco y vuelve a su tamaño, una y otra vez.",
+  "kind": "loop",
+  "default_duration": 0.8,
+  "tracks": {
+    "zoom": [{ "u": 0, "v": 1, "ease": "ease_in_out" }, { "u": 0.5, "v": 1.08, "ease": "ease_in_out" }, { "u": 1, "v": 1 }]
+  }
+}

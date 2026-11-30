@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.bar-chart",
+  "name": "Gráfico de barras",
+  "description": "Tres barras que crecen hasta su valor (de 0 a 100).",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.bar-chart"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "label1": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta 1",
+        "maxLength": 20,
+        "default": "A"
+      },
+      "value1": {
+        "type": "number",
+        "title": "Valor 1",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 40
+      },
+      "label2": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta 2",
+        "maxLength": 20,
+        "default": "B"
+      },
+      "value2": {
+        "type": "number",
+        "title": "Valor 2",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 70
+      },
+      "label3": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta 3",
+        "maxLength": 20,
+        "default": "C"
+      },
+      "value3": {
+        "type": "number",
+        "title": "Valor 3",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 55
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de las barras",
+        "default": "#1a73e8"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Texto",
+        "default": "#ffffff"
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

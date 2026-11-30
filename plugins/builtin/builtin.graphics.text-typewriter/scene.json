@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "name": "Texto: máquina de escribir",
+  "nodes": [
+    {
+      "id": "term-panel",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.5,
+      "y": {
+        "$param": "y"
+      },
+      "width_frac": 0.76,
+      "height": 0.16,
+      "radius": 0.018,
+      "fill": {
+        "$param": "bg_color"
+      },
+      "stroke": {
+        "color": {
+          "$param": "cursor_color"
+        },
+        "width": 0.003
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.2
+            },
+            "v": 0.94,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 0.94
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "term-prefix",
+      "type": "text",
+      "text": {
+        "$param": "prefix"
+      },
+      "font": "Roboto",
+      "style": "Bold",
+      "color": {
+        "$param": "cursor_color"
+      },
+      "size": 0.036,
+      "x": 0.16,
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          -0.035
+        ]
+      },
+      "align": "left",
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "term-main",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": 0.056,
+      "x": 0.16,
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          0.022
+        ]
+      },
+      "align": "left",
+      "max_width_frac": 0.66,
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.32
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ],
+        "x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.14
+          },
+          {
+            "t": {
+              "$sec": 0.32
+            },
+            "v": 0.16,
+            "ease": "ease_out_cubic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "term-cursor",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.82,
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          0.022
+        ]
+      },
+      "width": 0.016,
+      "height": 0.055,
+      "fill": {
+        "$param": "cursor_color"
+      },
+      "keys": {
+        "x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.16
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 0.82,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 0.2,
+            "ease": "hold"
+          },
+          {
+            "t": {
+              "$sec": 0.75
+            },
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

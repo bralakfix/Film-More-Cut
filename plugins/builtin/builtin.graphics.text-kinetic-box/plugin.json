@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-kinetic-box",
+  "name": "Texto: caja cinética",
+  "description": "Banda desplegable con titular y subtítulo sincronizados.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-kinetic-box"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "format": "text",
+        "title": "Titular",
+        "maxLength": 70,
+        "default": "EDICIÓN INTELIGENTE"
+      },
+      "subtitle": {
+        "type": "string",
+        "format": "text",
+        "title": "Subtítulo",
+        "maxLength": 90,
+        "default": "Flujo local de alta precisión"
+      },
+      "box_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de la caja",
+        "default": "#1d4ed8"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#ffffff"
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.2,
+        "maximum": 0.85,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

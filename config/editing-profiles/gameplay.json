@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "gameplay",
+  "name": "Gameplay o reacción",
+  "description": "Captura de juego con comentarios en vivo: cortes rápidos, subtítulos que resaltan y mucho contraste.",
+  "version": "1.0.0",
+  "tone": "Enérgico y divertido. Se quitan los tiempos muertos del juego.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "tight",
+    "min_pause_s": 0.5,
+    "keep_pause_s": 0.2
+  },
+  "captions": {
+    "preset": "creador-resaltado"
+  },
+  "audio": {
+    "loudness_lufs": -14,
+    "duck_db": -12,
+    "denoise_db": 10
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 3,
+    "ken_burns": false,
+    "transition": null
+  },
+  "graphics": {
+    "accent": "#a855f7",
+    "text_color": "#ffffff",
+    "panel": "#0f0f1a",
+    "font": "Bangers"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 2.0
+  }
+}

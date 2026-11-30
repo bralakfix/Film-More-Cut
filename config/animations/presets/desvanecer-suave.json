@@ -1,0 +1,20 @@
+{
+  "id": "desvanecer-suave",
+  "name": "Desvanecer suave",
+  "description": "El clip se vuelve transparente de forma progresiva al final.",
+  "kind": "out",
+  "default_duration": 0.5,
+  "tracks": {
+    "opacity": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

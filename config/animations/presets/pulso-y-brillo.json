@@ -1,0 +1,41 @@
+{
+  "id": "pulso-y-brillo",
+  "name": "Pulso y brillo",
+  "description": "Combina un ligero aumento de tamaño con una tenue variación de opacidad.",
+  "kind": "loop",
+  "default_duration": 1.2,
+  "tracks": {
+    "zoom": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.5,
+        "v": 1.06,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ],
+    "opacity": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.5,
+        "v": 0.75,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

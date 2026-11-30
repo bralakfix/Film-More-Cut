@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/models-registry.schema.json",
+  "title": "ModelsRegistry",
+  "description": "Catálogo fijado de modelos locales: revisión, tamaño y SHA-256 exactos de cada archivo.",
+  "type": "object",
+  "required": ["schema_version", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "license", "source", "files", "download_bytes", "devices"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+          "kind": { "enum": ["asr", "llm", "runtime", "vision", "denoise", "diarization", "gpu"] },
+          "name": { "type": "string" },
+          "family": { "type": "string" },
+          "version": { "type": "string" },
+          "license": { "type": "string" },
+          "languages": { "type": "string" },
+          "devices": { "type": "array", "items": { "enum": ["gpu", "cpu"] } },
+          "est_vram_mb": { "type": "integer" },
+          "est_ram_mb": { "type": "integer" },
+          "quality": { "type": "string" },
+          "limitations": { "type": "string" },
+          "role": { "type": "string" },
+          "upstream": { "type": "string" },
+          "download_bytes": { "type": "integer", "minimum": 1 },
+          "unpacked_bytes": { "type": "integer", "minimum": 0, "description": "Espacio extra necesario al descomprimir archivos." },
+          "verify_paths": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Archivos que deben existir tras instalar (para los archivos comprimidos, que no se pueden volver a hashear)."
+          },
+          "source": {
+            "type": "object",
+            "required": ["type", "revision"],
+            "properties": {
+              "type": { "enum": ["huggingface", "url"] },
+              "repo": { "type": "string" },
+              "revision": { "type": "string", "description": "Hugging Face: hash de 40 hex del commit. URL: etiqueta de la versión." }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "type": { "const": "huggingface" } } },
+                "then": { "required": ["repo"], "properties": { "revision": { "pattern": "^[0-9a-f]{40}$" } } }
+              }
+            ]
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "size", "sha256"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+                "size": { "type": "integer", "minimum": 0 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "url": { "type": "string", "pattern": "^https://" },
+                "extract": { "type": "boolean", "description": "Archivo ZIP o TAR (.tar.bz2/.tar.gz) que se descomprime en la carpeta de instalación y se borra." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

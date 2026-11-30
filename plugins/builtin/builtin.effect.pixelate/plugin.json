@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.pixelate",
+  "name": "Pixelado",
+  "description": "Convierte la imagen en bloques grandes.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.pixelate"
+  ],
+  "dependencies": [
+    "filter.pixelize"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "block": {
+        "type": "integer",
+        "title": "Tamaño del bloque (px)",
+        "minimum": 2,
+        "maximum": 200,
+        "default": 24
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "pixelize=w={block}:h={block}",
+    "preview_shader": "pixelate.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

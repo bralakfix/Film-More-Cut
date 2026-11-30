@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.vignette",
+  "name": "Viñeta",
+  "description": "Oscurece suavemente los bordes y las esquinas del cuadro para centrar la mirada.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.vignette"
+  ],
+  "dependencies": [
+    "filter.vignette"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "angle": {
+        "type": "number",
+        "title": "Intensidad (ángulo)",
+        "minimum": 0.1,
+        "maximum": 1.5,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "vignette=angle={angle}",
+    "preview_shader": "vignette.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

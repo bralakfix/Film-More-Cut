@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "name": "Indicador numérico",
+  "nodes": [
+    {
+      "id": "number",
+      "type": "text",
+      "text": "{prefix}{value}{suffix}",
+      "decimals": {
+        "$param": "decimals"
+      },
+      "value": {
+        "$param": "number"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": {
+        "$param": "size"
+      },
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "shadow": {
+        "color": "#00000099",
+        "blur": 0.012,
+        "dx": 0,
+        "dy": 0.005
+      },
+      "keys": {
+        "value": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 1.4
+            },
+            "v": {
+              "$param": "number"
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "text": {
+        "$param": "label"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Regular",
+      "color": {
+        "$param": "label_color"
+      },
+      "size": 0.04,
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          {
+            "$mul": [
+              {
+                "$param": "size"
+              },
+              0.72
+            ]
+          }
+        ]
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.8
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

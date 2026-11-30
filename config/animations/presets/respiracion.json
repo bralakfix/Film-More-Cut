@@ -1,0 +1,25 @@
+{
+  "id": "respiracion",
+  "name": "Respiración",
+  "description": "Ampliación muy sutil y pausada que acompaña el plano sin distraer.",
+  "kind": "loop",
+  "default_duration": 2.0,
+  "tracks": {
+    "zoom": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "bezier"
+      },
+      {
+        "u": 0.5,
+        "v": 1.05,
+        "ease": "bezier"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

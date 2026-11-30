@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "vertical-1080x1920",
+  "name": "Vertical 9:16 (Shorts, Reels, TikTok)",
+  "description": "1080×1920. Rellena el cuadro recortando los lados; cambia a «barras» para ver todo el encuadre.",
+  "width": 1080,
+  "height": 1920,
+  "fps": null,
+  "encoder": "libx264",
+  "quality": "high",
+  "bitrate_kbps": null,
+  "fit": "cover",
+  "audio_bitrate_kbps": 192,
+  "container": "mp4"
+}

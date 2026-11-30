@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-fade-slide",
+  "name": "Texto: entrada deslizada",
+  "description": "Titular que asciende suavemente con línea de acento inferior y se desvanece al salir.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-fade-slide"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 90,
+        "default": "Entrada suave deslizada"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#ffffff"
+      },
+      "accent": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de acento",
+        "default": "#38bdf8"
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño",
+        "minimum": 0.04,
+        "maximum": 0.22,
+        "default": 0.09
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

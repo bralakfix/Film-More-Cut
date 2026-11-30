@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "vivido",
+  "name": "Vívido",
+  "description": "Colores y contraste más intensos (redes sociales).",
+  "color": {
+    "contrast": 18,
+    "saturation": 30,
+    "shadows": 8,
+    "highlights": -6
+  }
+}

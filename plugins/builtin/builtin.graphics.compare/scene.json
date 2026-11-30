@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "name": "Comparativa",
+  "nodes": [
+    {
+      "id": "colleft",
+      "type": "group",
+      "x": 0.28,
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.2
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 0.28,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "panelleft",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": 0,
+          "width_frac": 0.4,
+          "height": 0.36,
+          "radius": 0.02,
+          "fill": {
+            "$param": "left_color"
+          }
+        },
+        {
+          "id": "titleleft",
+          "type": "text",
+          "text": {
+            "$param": "left_title"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Bold",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.055,
+          "x": 0,
+          "y": -0.095,
+          "max_width_frac": 0.36
+        },
+        {
+          "id": "textleft",
+          "type": "text",
+          "text": {
+            "$param": "left_text"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Regular",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.034,
+          "x": 0,
+          "y": 0.06,
+          "max_width_frac": 0.34,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "colright",
+      "type": "group",
+      "x": 0.72,
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.8
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 0.72,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "panelright",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": 0,
+          "width_frac": 0.4,
+          "height": 0.36,
+          "radius": 0.02,
+          "fill": {
+            "$param": "right_color"
+          }
+        },
+        {
+          "id": "titleright",
+          "type": "text",
+          "text": {
+            "$param": "right_title"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Bold",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.055,
+          "x": 0,
+          "y": -0.095,
+          "max_width_frac": 0.36
+        },
+        {
+          "id": "textright",
+          "type": "text",
+          "text": {
+            "$param": "right_text"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Regular",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.034,
+          "x": 0,
+          "y": 0.06,
+          "max_width_frac": 0.34,
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

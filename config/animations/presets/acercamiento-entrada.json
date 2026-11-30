@@ -1,0 +1,31 @@
+{
+  "id": "acercamiento-entrada",
+  "name": "Aterrizaje desde acercamiento",
+  "description": "El clip aparece ampliado y se asienta suavemente en su tamaño normal.",
+  "kind": "in",
+  "default_duration": 0.55,
+  "tracks": {
+    "zoom": [
+      {
+        "u": 0,
+        "v": 1.35,
+        "ease": "ease_out_cubic"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ],
+    "opacity": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_out"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

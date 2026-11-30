@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.counter",
+  "name": "Indicador numérico",
+  "description": "Cifra grande que cuenta hasta su valor, con una etiqueta debajo.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.counter"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "number": {
+        "type": "number",
+        "title": "Valor",
+        "minimum": -1000000,
+        "maximum": 1000000,
+        "default": 100
+      },
+      "decimals": {
+        "type": "integer",
+        "title": "Decimales",
+        "minimum": 0,
+        "maximum": 3,
+        "default": 0
+      },
+      "prefix": {
+        "type": "string",
+        "format": "text",
+        "title": "Antes del número",
+        "maxLength": 8,
+        "default": ""
+      },
+      "suffix": {
+        "type": "string",
+        "format": "text",
+        "title": "Después del número",
+        "maxLength": 8,
+        "default": "%"
+      },
+      "label": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta",
+        "maxLength": 60,
+        "default": "Crecimiento"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de la cifra",
+        "default": "#ffffff"
+      },
+      "label_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de la etiqueta",
+        "default": "#cbd5e1"
+      },
+      "x": {
+        "type": "number",
+        "title": "Centro horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Centro vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño de la cifra",
+        "minimum": 0.05,
+        "maximum": 0.4,
+        "default": 0.2
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

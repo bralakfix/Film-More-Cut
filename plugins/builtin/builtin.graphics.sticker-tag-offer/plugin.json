@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-tag-offer",
+  "name": "Sticker: sello de Oferta",
+  "description": "Medalla circular de oferta con porcentaje o texto destacado y anillo exterior.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-tag-offer"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "headline": {
+        "type": "string",
+        "format": "text",
+        "title": "Cabecera",
+        "maxLength": 20,
+        "default": "OFERTA"
+      },
+      "discount": {
+        "type": "string",
+        "format": "text",
+        "title": "Descuento o precio",
+        "maxLength": 20,
+        "default": "-50 %"
+      },
+      "badge_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del sello",
+        "default": "#f97316"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#ffffff"
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición X",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.8
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición Y",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.24
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

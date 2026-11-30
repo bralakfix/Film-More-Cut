@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "builtin.transition.dissolve",
+  "name": "Disolución granulada",
+  "description": "Disuelve un clip en el siguiente píxel a píxel.",
+  "version": "1.0.0",
+  "type": "transition",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "transition.dissolve"
+  ],
+  "dependencies": [
+    "filter.xfade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "video"
+    },
+    {
+      "name": "b",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "xfade=transition=dissolve:duration={duration}",
+    "preview_shader": "dissolve.glsl",
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

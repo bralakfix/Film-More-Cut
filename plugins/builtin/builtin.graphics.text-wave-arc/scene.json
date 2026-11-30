@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "name": "Texto: arco ondulante",
+  "nodes": [
+    {
+      "id": "wave-arc-text",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": {
+        "$param": "size"
+      },
+      "x": 0.5,
+      "y": {
+        "$param": "y"
+      },
+      "align": "center",
+      "shadow": {
+        "color": "#000000",
+        "blur": 0.012,
+        "dx": 0,
+        "dy": 0.004
+      },
+      "keys": {
+        "curve": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": -0.45
+          },
+          {
+            "t": {
+              "$sec": 0.55
+            },
+            "v": {
+              "$param": "curve"
+            },
+            "ease": "ease_in_out_cubic"
+          }
+        ],
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.82
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1.0,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.3
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

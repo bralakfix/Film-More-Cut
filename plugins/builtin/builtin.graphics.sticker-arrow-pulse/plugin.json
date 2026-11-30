@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-arrow-pulse",
+  "name": "Sticker: flecha indicadora",
+  "description": "Flecha animada con anillo marcador para señalar detalles del cuadro.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-arrow-pulse"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color principal",
+        "default": "#facc15"
+      },
+      "ring_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del anillo",
+        "default": "#ef4444"
+      },
+      "target_x": {
+        "type": "number",
+        "title": "Objetivo X",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.55
+      },
+      "target_y": {
+        "type": "number",
+        "title": "Objetivo Y",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.45
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

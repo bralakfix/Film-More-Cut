@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/capability.schema.json",
+  "title": "CapabilityReport",
+  "description": "Informe de capacidades detectadas en el equipo actual.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/descriptor" }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["available", "degraded", "missing_dependency", "disabled", "planned", "error"]
+    },
+    "descriptor": {
+      "type": "object",
+      "required": ["id", "module", "title", "status", "provides", "requires", "device"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "module": { "type": "string", "pattern": "^M\\d{2}$" },
+        "title": { "type": "string" },
+        "version": { "type": ["string", "null"] },
+        "status": { "$ref": "#/$defs/status" },
+        "reason": { "type": ["string", "null"], "description": "Explicación legible del estado." },
+        "provides": { "type": "array", "items": { "type": "string" } },
+        "requires": { "type": "array", "items": { "type": "string" } },
+        "device": { "enum": ["cpu", "gpu", "any"] },
+        "offline": { "type": "boolean", "description": "Funciona sin conexión una vez instalado." },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "name": "Tarjeta",
+  "nodes": [
+    {
+      "id": "card",
+      "type": "group",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.92
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "panel",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": 0,
+          "width_frac": 0.4,
+          "height": 0.34,
+          "radius": 0.02,
+          "fill": {
+            "$param": "panel"
+          }
+        },
+        {
+          "id": "bar",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": -0.15,
+          "width_frac": 0.4,
+          "height": 0.012,
+          "fill": {
+            "$param": "accent"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "text": {
+            "$param": "title"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Bold",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.045,
+          "x": -0.17,
+          "y": -0.075,
+          "ax": 0,
+          "align": "left",
+          "max_width_frac": 0.34
+        },
+        {
+          "id": "body",
+          "type": "text",
+          "text": {
+            "$param": "body"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Regular",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.03,
+          "x": -0.17,
+          "y": 0.04,
+          "ax": 0,
+          "ay": 0.2,
+          "align": "left",
+          "max_width_frac": 0.34,
+          "opacity": 0.9
+        }
+      ]
+    }
+  ]
+}

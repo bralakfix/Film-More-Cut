@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-check-alert",
+  "name": "Sticker: sello verificado",
+  "description": "Medalla con marca de verificación trazada en vivo y etiqueta inferior.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-check-alert"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto inferior",
+        "maxLength": 30,
+        "default": "VERIFICADO"
+      },
+      "circle_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del círculo",
+        "default": "#10b981"
+      },
+      "check_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del trazo",
+        "default": "#ffffff"
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición X",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición Y",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "default": 0.46
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

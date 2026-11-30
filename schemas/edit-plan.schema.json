@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/edit-plan.schema.json",
+  "title": "EditPlan",
+  "description": "Plan de edición v1 propuesto por la IA. La IA solo propone: el motor lo valida y lo aplica como una operación deshacible. En esta versión solo se generan operaciones remove_range; las demás están reservadas para fases posteriores.",
+  "type": "object",
+  "required": ["schema_version", "id", "project_id", "created_at", "operations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "project_id": { "type": "string" },
+    "project_version": { "type": "integer", "minimum": 0 },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "request": { "type": "string", "description": "Instrucción original del usuario." },
+    "profile": { "type": ["string", "null"] },
+    "media_id": { "type": "string", "description": "Medio analizado." },
+    "analysis": {
+      "type": "object",
+      "description": "Cómo se generó: configuración, motor de voz, modelo de lenguaje (si se usó), tiempos y cobertura."
+    },
+    "insights": {
+      "type": "object",
+      "description": "Resumen, temas y títulos propuestos (solo informativos; no son operaciones)."
+    },
+    "applied": {
+      "type": ["object", "null"],
+      "description": "Operación del historial del proyecto con la que se aplicó el plan (seq) y cuándo.",
+      "properties": { "seq": { "type": "integer" }, "at": { "type": "string" }, "operation_ids": { "type": "array", "items": { "type": "string" } } }
+    },
+    "operations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/operation" }
+    }
+  },
+  "$defs": {
+    "sourceRange": {
+      "type": "object",
+      "required": ["media_id", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "media_id": { "type": "string" },
+        "start": { "$ref": "common.schema.json#/$defs/flicks" },
+        "end": { "$ref": "common.schema.json#/$defs/flicks" }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "required": ["id", "op", "reason", "confidence", "origin", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "op": {
+          "enum": [
+            "remove_range", "keep_range", "reorder", "add_caption_track", "edit_caption",
+            "add_graphic", "audio_adjust", "color_adjust", "add_music", "add_marker"
+          ]
+        },
+        "source_ref": { "$ref": "#/$defs/sourceRange" },
+        "timeline_ref": {
+          "type": "object",
+          "properties": {
+            "start": { "$ref": "common.schema.json#/$defs/flicks" },
+            "end": { "$ref": "common.schema.json#/$defs/flicks" }
+          }
+        },
+        "params": { "type": "object" },
+        "category": {
+          "enum": ["silence", "filler", "repetition", "false_start", "off_topic", "structure", "visual", "audio", "color", "captions", "other"]
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "origin": { "$ref": "common.schema.json#/$defs/origin" },
+        "status": { "enum": ["proposed", "accepted", "rejected", "applied", "reverted"] }
+      }
+    }
+  }
+}

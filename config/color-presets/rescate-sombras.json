@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "rescate-sombras",
+  "name": "Rescatar sombras",
+  "description": "Aclara zonas oscuras sin quemar las luces (contraluces).",
+  "color": {
+    "exposure": 0.2,
+    "shadows": 55,
+    "highlights": -25
+  }
+}

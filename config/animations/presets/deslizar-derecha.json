@@ -1,0 +1,20 @@
+{
+  "id": "deslizar-derecha",
+  "name": "Deslizar desde la derecha",
+  "description": "El clip entra deslizándose desde el borde derecho hasta su posición.",
+  "kind": "in",
+  "default_duration": 0.5,
+  "tracks": {
+    "x": [
+      {
+        "u": 0,
+        "v": 1.0,
+        "ease": "ease_out_cubic"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

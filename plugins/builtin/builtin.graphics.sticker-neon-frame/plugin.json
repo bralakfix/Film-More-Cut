@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.sticker-neon-frame",
+  "name": "Sticker: marco luminoso",
+  "description": "Marco perimetral redondeado con doble contorno para destacar el encuadre.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.sticker-neon-frame"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color exterior",
+        "default": "#ec4899"
+      },
+      "inner_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color interior",
+        "default": "#38bdf8"
+      },
+      "margin": {
+        "type": "number",
+        "title": "Tamaño del marco",
+        "minimum": 0.6,
+        "maximum": 0.96,
+        "default": 0.9
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

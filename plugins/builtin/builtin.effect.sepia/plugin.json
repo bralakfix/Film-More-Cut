@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.sepia",
+  "name": "Sepia",
+  "description": "Tono cálido de fotografía antigua.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.sepia"
+  ],
+  "dependencies": [
+    "filter.colorchannelmixer"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "format=gbrp,colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131:0,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p",
+    "preview_shader": "sepia.glsl",
+    "alpha": false,
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

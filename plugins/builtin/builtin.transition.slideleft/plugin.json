@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "builtin.transition.slideleft",
+  "name": "Deslizar a la izquierda",
+  "description": "El siguiente clip empuja al anterior hacia la izquierda.",
+  "version": "1.0.0",
+  "type": "transition",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "transition.slideleft"
+  ],
+  "dependencies": [
+    "filter.xfade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "video"
+    },
+    {
+      "name": "b",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "xfade=transition=slideleft:duration={duration}",
+    "preview_shader": "slideleft.glsl",
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

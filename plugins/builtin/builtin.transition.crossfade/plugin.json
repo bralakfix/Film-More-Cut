@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "builtin.transition.crossfade",
+  "name": "Fundido cruzado",
+  "description": "Un clip se disuelve en el siguiente.",
+  "version": "1.0.0",
+  "type": "transition",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "transition.crossfade"
+  ],
+  "dependencies": [
+    "filter.xfade"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "video"
+    },
+    {
+      "name": "b",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "xfade=transition=fade:duration={duration}",
+    "preview_shader": "crossfade.glsl",
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

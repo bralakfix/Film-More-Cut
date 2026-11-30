@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "name": "Sticker: visor REC de cámara",
+  "nodes": [
+    {
+      "id": "hud-border",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.5,
+      "y": 0.5,
+      "width_frac": 0.92,
+      "height_frac": 0.88,
+      "radius": 0.015,
+      "stroke": {
+        "color": {
+          "$param": "hud_color"
+        },
+        "width": 0.004
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.25
+            },
+            "v": 0.65
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 0.65
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec-dot",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 0.1,
+      "y": 0.12,
+      "width": 0.032,
+      "height": 0.032,
+      "fill": {
+        "$param": "dot_color"
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$sec": 0.4
+            },
+            "v": 0.25,
+            "ease": "ease_in_out"
+          },
+          {
+            "t": {
+              "$sec": 0.8
+            },
+            "v": 1,
+            "ease": "ease_in_out"
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec-label",
+      "type": "text",
+      "text": {
+        "$param": "label"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "hud_color"
+      },
+      "size": 0.045,
+      "x": 0.135,
+      "y": 0.12,
+      "align": "left",
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

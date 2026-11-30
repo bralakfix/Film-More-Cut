@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/animation-preset.schema.json",
+  "title": "Preset de animación de clip (entrada, salida o bucle)",
+  "description": "Curvas en tiempo normalizado (u de 0 a 1 dentro del tramo de la animación) que se convierten en keyframes del clip (ADR-0018). x, y y rotation se SUMAN al valor del clip; opacity y zoom lo MULTIPLICAN.",
+  "type": "object",
+  "required": ["id", "name", "kind", "default_duration", "tracks"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Nombre en español que ve el usuario." },
+    "description": { "type": "string", "maxLength": 200 },
+    "kind": { "enum": ["in", "out", "loop"], "description": "in: al principio del clip; out: al final; loop: se repite en el resto." },
+    "default_duration": { "type": "number", "exclusiveMinimum": 0, "maximum": 10, "description": "Segundos. En un bucle es la duración de un ciclo." },
+    "tracks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "opacity": { "$ref": "#/$defs/curve" },
+        "x": { "$ref": "#/$defs/curve" },
+        "y": { "$ref": "#/$defs/curve" },
+        "zoom": { "$ref": "#/$defs/curve" },
+        "rotation": { "$ref": "#/$defs/curve" }
+      }
+    }
+  },
+  "$defs": {
+    "curve": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": ["u", "v"],
+        "additionalProperties": false,
+        "properties": {
+          "u": { "type": "number", "minimum": 0, "maximum": 1 },
+          "v": { "type": "number" },
+          "ease": { "enum": ["linear", "hold", "ease_in", "ease_out", "ease_in_out", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic", "bezier", "custom"] },
+          "curve": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }
+        }
+      }
+    }
+  }
+}

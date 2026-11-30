@@ -1,0 +1,66 @@
+{
+  "name": "@vedit/desktop",
+  "private": true,
+  "version": "0.19.1",
+  "license": "GPL-3.0-only",
+  "description": "Editor de video inteligente con IA local",
+  "author": "Film-More-Cut",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "tsc -p . && electron .",
+    "dist": "electron-builder --win nsis --x64 --config.directories.output=../../build/installer"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "electron": "^44.9.2",
+    "electron-builder": "^26.15.3",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.editor-ia.desktop",
+    "productName": "Film-More-Cut",
+    "copyright": "Film-More-Cut",
+    "electronVersion": "44.9.2",
+    "electronDist": "../../node_modules/electron/dist",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "scene-render.html",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "../../build/stage/vedit",
+        "to": "vedit"
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "artifactName": "Film-More-Cut-${version}-instalador.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Film-More-Cut",
+      "deleteAppDataOnUninstall": false,
+      "language": "3082",
+      "include": "build/installer.nsh"
+    }
+  }
+}

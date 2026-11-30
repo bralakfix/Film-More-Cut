@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "square-1080",
+  "name": "Cuadrado 1:1 (1080×1080)",
+  "description": "Para publicaciones en feed. Barras negras por defecto.",
+  "width": 1080,
+  "height": 1080,
+  "fps": null,
+  "encoder": "libx264",
+  "quality": "high",
+  "bitrate_kbps": null,
+  "fit": "contain",
+  "audio_bitrate_kbps": 192,
+  "container": "mp4"
+}

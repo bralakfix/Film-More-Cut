@@ -1,0 +1,48 @@
+# Herramientas, modelos y datos: nunca en el repositorio
+/tools/
+/models/*
+/cache/*
+/temp/*
+/exports/*
+/build/
+/entrega/
+/backups/*
+/logs/*
+/database/*
+/projects/*
+/export-profiles/
+/shortcuts.json
+/plugins/user/*
+/memory/.index.db*
+/memory/global/*
+/memory/channels/*
+/memory/projects/*
+/memory/once/*
+/memory/experimental/*
+!**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+
+# Medios grandes generados por pruebas
+tests/fixtures/generated/
+
+# Datos de sesión de Electron
+/config/electron/
+
+# Estilos de subtítulos del usuario
+/config/caption-styles/user/*
+!/config/caption-styles/user/.gitkeep
+config/color-presets/user/
+config/editing-profiles/user/

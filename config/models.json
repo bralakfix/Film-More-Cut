@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "whisper-small",
+      "kind": "asr",
+      "name": "Whisper small (multilingüe)",
+      "family": "whisper",
+      "version": "small",
+      "license": "MIT",
+      "languages": "~99 idiomas, español incluido",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "est_vram_mb": 900,
+      "est_ram_mb": 1200,
+      "quality": "Buena en voz clara; comete más errores que large-v3-turbo con ruido, acentos marcados o jerga técnica.",
+      "limitations": "Puede inventar texto en silencios o música (se mitiga con detección de voz). Marcas por palabra con error de ±0,1–0,3 s.",
+      "role": "Rápido y ligero; recomendado en CPU.",
+      "upstream": "https://huggingface.co/Systran/faster-whisper-small (conversión a CTranslate2 de openai/whisper-small)",
+      "source": {
+        "type": "huggingface",
+        "repo": "Systran/faster-whisper-small",
+        "revision": "536b0662742c02347bc0e980a01041f333bce120"
+      },
+      "files": [
+        {
+          "name": "config.json",
+          "size": 2370,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+        },
+        {
+          "name": "model.bin",
+          "size": 483546902,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "name": "vocabulary.txt",
+          "size": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ],
+      "download_bytes": 486212372
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "kind": "asr",
+      "name": "Whisper large-v3-turbo (multilingüe)",
+      "family": "whisper",
+      "version": "large-v3-turbo",
+      "license": "MIT",
+      "languages": "~99 idiomas, español incluido",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "est_vram_mb": 2500,
+      "est_ram_mb": 3000,
+      "quality": "La mejor del catálogo: más precisa en español, con puntuación y nombres propios.",
+      "limitations": "Más lento que small, sobre todo en CPU. Puede inventar texto en silencios o música (se mitiga con detección de voz). Marcas por palabra con error de ±0,1–0,3 s.",
+      "role": "Recomendado en GPU.",
+      "upstream": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo (conversión de openai/whisper-large-v3-turbo)",
+      "source": {
+        "type": "huggingface",
+        "repo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+        "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+      },
+      "files": [
+        {
+          "name": "config.json",
+          "size": 2263,
+          "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e"
+        },
+        {
+          "name": "model.bin",
+          "size": 1617884929,
+          "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da"
+        },
+        {
+          "name": "preprocessor_config.json",
+          "size": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 2710337,
+          "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+        },
+        {
+          "name": "vocabulary.json",
+          "size": 1068114,
+          "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+        }
+      ],
+      "download_bytes": 1621665983
+    },
+    {
+      "id": "qwen3-8b-q4km",
+      "kind": "llm",
+      "name": "Qwen3 8B (GGUF Q4_K_M)",
+      "family": "qwen3",
+      "version": "8B Q4_K_M",
+      "license": "Apache-2.0",
+      "languages": "Multilingüe (español incluido)",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "est_vram_mb": 6300,
+      "est_ram_mb": 6500,
+      "quality": "Buen español y salida estructurada fiable. Razona mejor que el de 4B para decidir si una muletilla o una repetición es un error o parte del discurso.",
+      "limitations": "Puede equivocarse: todas sus propuestas se revisan y nunca edita por sí solo. Contexto limitado (se analiza por bloques). Con la GPU de 8 GB no cabe a la vez que Whisper: se cargan por turnos.",
+      "role": "Clasificación de muletillas dudosas, resúmenes y títulos. Recomendado en GPU.",
+      "upstream": "https://huggingface.co/Qwen/Qwen3-8B-GGUF (cuantización oficial de Qwen/Qwen3-8B)",
+      "source": {
+        "type": "huggingface",
+        "repo": "Qwen/Qwen3-8B-GGUF",
+        "revision": "7c41481f57cb95916b40956ab2f0b139b296d974"
+      },
+      "files": [
+        {
+          "name": "LICENSE",
+          "size": 11544,
+          "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd"
+        },
+        {
+          "name": "Qwen3-8B-Q4_K_M.gguf",
+          "size": 5027783488,
+          "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+        }
+      ],
+      "download_bytes": 5027795032
+    },
+    {
+      "id": "qwen3-4b-q4km",
+      "kind": "llm",
+      "name": "Qwen3 4B (GGUF Q4_K_M)",
+      "family": "qwen3",
+      "version": "4B Q4_K_M",
+      "license": "Apache-2.0",
+      "languages": "Multilingüe (español incluido)",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "est_vram_mb": 3400,
+      "est_ram_mb": 3600,
+      "quality": "Más rápido y ligero; algo peor en matices del español y en casos ambiguos.",
+      "limitations": "Puede equivocarse: todas sus propuestas se revisan. Contexto limitado.",
+      "role": "Alternativa ligera, útil en CPU.",
+      "upstream": "https://huggingface.co/Qwen/Qwen3-4B-GGUF (cuantización oficial de Qwen/Qwen3-4B)",
+      "source": {
+        "type": "huggingface",
+        "repo": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      },
+      "files": [
+        {
+          "name": "LICENSE",
+          "size": 11544,
+          "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd"
+        },
+        {
+          "name": "Qwen3-4B-Q4_K_M.gguf",
+          "size": 2497280256,
+          "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+        }
+      ],
+      "download_bytes": 2497291800
+    },
+    {
+      "id": "qwen3-1.7b-q4km",
+      "kind": "llm",
+      "name": "Qwen3 1.7B (GGUF Q4_K_M)",
+      "family": "qwen3",
+      "version": "1.7B Q4_K_M",
+      "license": "Apache-2.0",
+      "languages": "Multilingüe (español incluido)",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "est_vram_mb": 1500,
+      "est_ram_mb": 1600,
+      "quality": "El más ligero: pensado para equipos básicos sin NVIDIA. Entiende peor los matices y los casos ambiguos que el 4B y el 8B.",
+      "limitations": "Puede equivocarse más que los modelos grandes: todas sus propuestas se revisan. Cuantización de Unsloth (no de Qwen); la licencia es la de Qwen3.",
+      "role": "Modelo por defecto en equipos básicos y sin GPU NVIDIA.",
+      "upstream": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF (cuantización de Unsloth de Qwen/Qwen3-1.7B)",
+      "source": {
+        "type": "huggingface",
+        "repo": "unsloth/Qwen3-1.7B-GGUF",
+        "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222"
+      },
+      "files": [
+        {
+          "name": "LICENSE",
+          "size": 11544,
+          "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+          "url": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/LICENSE"
+        },
+        {
+          "name": "Qwen3-1.7B-Q4_K_M.gguf",
+          "size": 1107409472,
+          "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+        }
+      ],
+      "download_bytes": 1107421016
+    },
+    {
+      "id": "llama-cpp-b11641-cuda12",
+      "kind": "runtime",
+      "name": "llama.cpp b11641 (servidor de modelos de lenguaje, CUDA 12.4)",
+      "family": "llama.cpp",
+      "version": "b11641",
+      "license": "MIT (llama.cpp); DLL de CUDA: licencia de NVIDIA CUDA Toolkit",
+      "devices": [
+        "gpu",
+        "cpu"
+      ],
+      "unpacked_bytes": 1600000000,
+      "verify_paths": [
+        "llama-server.exe",
+        "cudart64_12.dll"
+      ],
+      "quality": "Motor que ejecuta los modelos de lenguaje en local. Compatible con la GTX 1080 (arquitectura Pascal).",
+      "limitations": "Versión fijada; se actualiza solo a mano. Las DLL de CUDA son propiedad de NVIDIA.",
+      "role": "Necesario para cualquier modelo de lenguaje.",
+      "upstream": "https://github.com/ggml-org/llama.cpp/releases/tag/b11641",
+      "source": {
+        "type": "url",
+        "revision": "b11641"
+      },
+      "files": [
+        {
+          "name": "llama-b11641-bin-win-cuda-12.4-x64.zip",
+          "size": 266569474,
+          "sha256": "7723bc1e8e261760419e2d0bba72bf649a9f5651026d9f0ef161e1164fef821c",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11641/llama-b11641-bin-win-cuda-12.4-x64.zip",
+          "extract": true
+        },
+        {
+          "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+          "size": 391443627,
+          "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11641/cudart-llama-bin-win-cuda-12.4-x64.zip",
+          "extract": true
+        }
+      ],
+      "download_bytes": 658013101
+    },
+    {
+      "id": "llama-cpp-b11641-vulkan",
+      "kind": "runtime",
+      "name": "llama.cpp b11641 (servidor de modelos de lenguaje, CPU y Vulkan, sin CUDA)",
+      "family": "llama.cpp",
+      "version": "b11641",
+      "license": "MIT",
+      "devices": [
+        "cpu",
+        "gpu"
+      ],
+      "unpacked_bytes": 91369249,
+      "verify_paths": [
+        "llama-server.exe",
+        "ggml-vulkan.dll"
+      ],
+      "quality": "Motor para equipos sin tarjeta NVIDIA: ejecuta el modelo en la CPU (AVX2) y puede usar gráficas AMD, Intel o NVIDIA con Vulkan.",
+      "limitations": "Versión fijada; se actualiza solo a mano. En la CPU es bastante más lento que en una GPU NVIDIA con CUDA.",
+      "role": "Necesario para la IA de texto en equipos sin NVIDIA (con NVIDIA se usa el de CUDA si está instalado).",
+      "upstream": "https://github.com/ggml-org/llama.cpp/releases/tag/b11641",
+      "source": {
+        "type": "url",
+        "revision": "b11641"
+      },
+      "files": [
+        {
+          "name": "llama-b11641-bin-win-vulkan-x64.zip",
+          "size": 32164905,
+          "sha256": "0f372d3997714caca3896d4b1d198292a3b1af35d0e8194501d04854d6e21b37",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11641/llama-b11641-bin-win-vulkan-x64.zip",
+          "extract": true
+        }
+      ],
+      "download_bytes": 32164905
+    },
+    {
+      "id": "yunet-2023mar",
+      "kind": "vision",
+      "name": "YuNet (detección de caras, OpenCV Zoo 2023-mar)",
+      "family": "YuNet",
+      "version": "2023mar",
+      "license": "MIT",
+      "devices": [
+        "cpu"
+      ],
+      "est_ram_mb": 200,
+      "quality": "Detector de caras ligero (232 KB) con 5 puntos de referencia; corre en CPU con OpenCV a decenas de fotogramas por segundo.",
+      "limitations": "Detecta caras frontales y de tres cuartos; falla con caras muy pequeñas, de perfil o tapadas.",
+      "role": "Reencuadre automático por caras (vertical 9:16, seguimiento del hablante).",
+      "upstream": "https://github.com/opencv/opencv_zoo/tree/f12e12798e8314f7c074a6656816c048dcc95b7a/models/face_detection_yunet",
+      "source": {
+        "type": "url",
+        "revision": "f12e12798e8314f7c074a6656816c048dcc95b7a"
+      },
+      "files": [
+        {
+          "name": "face_detection_yunet_2023mar.onnx",
+          "size": 232589,
+          "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+          "url": "https://github.com/opencv/opencv_zoo/raw/f12e12798e8314f7c074a6656816c048dcc95b7a/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+        }
+      ],
+      "download_bytes": 232589
+    },
+    {
+      "id": "deepfilternet3-0.5.6",
+      "kind": "denoise",
+      "name": "DeepFilterNet3 (reducción de ruido, deep-filter 0.5.6)",
+      "family": "DeepFilterNet",
+      "version": "0.5.6",
+      "license": "MIT o Apache-2.0 (a elección)",
+      "devices": [
+        "cpu"
+      ],
+      "est_ram_mb": 300,
+      "quality": "Elimina ruido de fondo del habla en tiempo real en CPU, con muy poca distorsión de la voz.",
+      "limitations": "Pensado para voz: la música y los efectos que no sean voz se atenúan. Trabaja a 48 kHz.",
+      "role": "Reducción de ruido por modelo del audio de un clip.",
+      "upstream": "https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6",
+      "source": {
+        "type": "url",
+        "revision": "v0.5.6"
+      },
+      "files": [
+        {
+          "name": "deep-filter-0.5.6-x86_64-pc-windows-msvc.exe",
+          "size": 26912256,
+          "sha256": "75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915",
+          "url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-pc-windows-msvc.exe"
+        }
+      ],
+      "download_bytes": 26912256
+    },
+    {
+      "id": "diarization-pyannote3-campplus",
+      "kind": "diarization",
+      "name": "Diarización (pyannote segmentation 3.0 + CAM++ de 3D-Speaker, vía sherpa-onnx)",
+      "family": "pyannote + 3D-Speaker",
+      "version": "segmentation-3.0 / campplus zh-en advanced",
+      "license": "MIT (segmentación pyannote 3.0); Apache-2.0 (CAM++ de 3D-Speaker)",
+      "languages": "Independiente del idioma (probado con español)",
+      "devices": [
+        "cpu"
+      ],
+      "est_ram_mb": 500,
+      "quality": "Separa los turnos de habla de varias voces y los agrupa por hablante; corre en CPU más rápido que el tiempo real.",
+      "limitations": "Hasta unos 4-8 hablantes con fiabilidad; las voces que se pisan se asignan a una sola; voces muy parecidas se pueden fundir.",
+      "role": "Etiquetar quién habla en cada frase (subtítulos por hablante, cortes por hablante).",
+      "upstream": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-segmentation-models",
+      "unpacked_bytes": 20000000,
+      "verify_paths": [
+        "sherpa-onnx-pyannote-segmentation-3-0/model.onnx"
+      ],
+      "source": {
+        "type": "url",
+        "revision": "sherpa-onnx-models-2024"
+      },
+      "files": [
+        {
+          "name": "sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+          "size": 6958444,
+          "sha256": "24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+          "extract": true
+        },
+        {
+          "name": "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+          "size": 28281164,
+          "sha256": "aa3cfc16963a10586a9393f5035d6d6b57e98d358b347f80c2a30bf4f00ceba2",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
+        }
+      ],
+      "download_bytes": 35239608
+    },
+    {
+      "id": "nvidia-cuda12-libs",
+      "kind": "gpu",
+      "name": "Bibliotecas de NVIDIA para la GPU (cuBLAS 12.9, cuDNN 9.27, NVRTC 12.9)",
+      "family": "NVIDIA CUDA",
+      "version": "cublas 12.9.2.10 · cudnn 9.27.0.42 · nvrtc 12.9.86",
+      "license": "NVIDIA (propietaria): CUDA Toolkit Supplement (cuBLAS, NVRTC) y cuDNN Supplement",
+      "devices": [
+        "gpu"
+      ],
+      "unpacked_bytes": 2108269847,
+      "verify_paths": [
+        "nvidia/cublas/bin/cublas64_12.dll",
+        "nvidia/cublas/bin/cublasLt64_12.dll",
+        "nvidia/cudnn/bin/cudnn64_9.dll",
+        "nvidia/cuda_nvrtc/bin/nvrtc64_120_0.dll"
+      ],
+      "quality": "Permite transcribir con la GPU NVIDIA (mucho más rápido que por CPU). No hace falta sin una tarjeta NVIDIA.",
+      "limitations": "Solo para tarjetas NVIDIA con controlador compatible con CUDA 12. Ocupa unos 2 GB instalada. Las DLL son propiedad de NVIDIA.",
+      "role": "Necesario para transcribir por GPU (Whisper). Los modelos de lenguaje usan las suyas (runtime de llama.cpp).",
+      "upstream": "https://pypi.org/project/nvidia-cudnn-cu12/",
+      "source": {
+        "type": "url",
+        "revision": "cu12-2026-11-03"
+      },
+      "files": [
+        {
+          "name": "nvidia_cublas_cu12-12.9.2.10-py3-none-win_amd64.whl",
+          "size": 553162896,
+          "sha256": "623f43027d40d44ceadf0043f002bd25cf353e8f13ce90b9a87057019f560661",
+          "url": "https://files.pythonhosted.org/packages/20/e2/fc9a0e985249d873150276d5afb02e39a66817fedbf1a385724393e505ed/nvidia_cublas_cu12-12.9.2.10-py3-none-win_amd64.whl",
+          "extract": true
+        },
+        {
+          "name": "nvidia_cudnn_cu12-9.27.0.42-py3-none-win_amd64.whl",
+          "size": 743068852,
+          "sha256": "06e9b0026f3bad97d2b58666330fabec04fe1672f776661ecb0ce0029c27f142",
+          "url": "https://files.pythonhosted.org/packages/aa/38/f856579877f7c1c5066e61182e7de7bc27bf35a78c8d1b0fa592e6985bc4/nvidia_cudnn_cu12-9.27.0.42-py3-none-win_amd64.whl",
+          "extract": true
+        },
+        {
+          "name": "nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+          "size": 76408187,
+          "sha256": "72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349",
+          "url": "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+          "extract": true
+        }
+      ],
+      "download_bytes": 1372639935
+    }
+  ]
+}

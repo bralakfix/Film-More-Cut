@@ -1,0 +1,66 @@
+{
+  "id": "temblor-suave",
+  "name": "Temblor suave",
+  "description": "Vibración ligera en horizontal y vertical sin desplazar el encuadre.",
+  "kind": "loop",
+  "default_duration": 0.5,
+  "tracks": {
+    "x": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "linear"
+      },
+      {
+        "u": 0.2,
+        "v": 0.015,
+        "ease": "linear"
+      },
+      {
+        "u": 0.4,
+        "v": -0.015,
+        "ease": "linear"
+      },
+      {
+        "u": 0.6,
+        "v": 0.012,
+        "ease": "linear"
+      },
+      {
+        "u": 0.8,
+        "v": -0.012,
+        "ease": "linear"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ],
+    "y": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "linear"
+      },
+      {
+        "u": 0.25,
+        "v": -0.012,
+        "ease": "linear"
+      },
+      {
+        "u": 0.5,
+        "v": 0.014,
+        "ease": "linear"
+      },
+      {
+        "u": 0.75,
+        "v": -0.01,
+        "ease": "linear"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

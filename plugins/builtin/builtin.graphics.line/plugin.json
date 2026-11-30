@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.line",
+  "name": "Línea",
+  "description": "Línea o subrayado que se traza de un extremo al otro.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.line"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color",
+        "default": "#ffd60a"
+      },
+      "x": {
+        "type": "number",
+        "title": "Inicio horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.25
+      },
+      "y": {
+        "type": "number",
+        "title": "Inicio vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.6
+      },
+      "dx": {
+        "type": "number",
+        "title": "Largo horizontal",
+        "minimum": -1.8,
+        "maximum": 1.8,
+        "default": 0.5
+      },
+      "dy": {
+        "type": "number",
+        "title": "Largo vertical",
+        "minimum": -1,
+        "maximum": 1,
+        "default": 0
+      },
+      "thickness": {
+        "type": "number",
+        "title": "Grosor",
+        "minimum": 0.003,
+        "maximum": 0.05,
+        "default": 0.012
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "balanceo",
+  "name": "Balanceo",
+  "description": "Inclinación pendular suave de un lado a otro.",
+  "kind": "loop",
+  "default_duration": 1.4,
+  "tracks": {
+    "rotation": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.25,
+        "v": 5,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.75,
+        "v": -5,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

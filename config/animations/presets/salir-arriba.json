@@ -1,0 +1,20 @@
+{
+  "id": "salir-arriba",
+  "name": "Salir hacia arriba",
+  "description": "El clip sube hasta desaparecer por el borde superior.",
+  "kind": "out",
+  "default_duration": 0.5,
+  "tracks": {
+    "y": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_cubic"
+      },
+      {
+        "u": 1,
+        "v": -1.0
+      }
+    ]
+  }
+}

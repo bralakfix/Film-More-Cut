@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.compare",
+  "name": "Comparativa",
+  "description": "Dos columnas con título y texto para comparar dos opciones.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.compare"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "left_title": {
+        "type": "string",
+        "format": "text",
+        "title": "Título izquierdo",
+        "maxLength": 30,
+        "default": "Antes"
+      },
+      "left_text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto izquierdo",
+        "maxLength": 100,
+        "default": "Manual y lento"
+      },
+      "right_title": {
+        "type": "string",
+        "format": "text",
+        "title": "Título derecho",
+        "maxLength": 30,
+        "default": "Después"
+      },
+      "right_text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto derecho",
+        "maxLength": 100,
+        "default": "Automático y rápido"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "left_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color izquierdo",
+        "default": "#64748b"
+      },
+      "right_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color derecho",
+        "default": "#1a73e8"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Texto",
+        "default": "#ffffff"
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

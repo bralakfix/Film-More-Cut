@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.highlight",
+  "name": "Frase resaltada",
+  "description": "Frase sobre un marcador de color que se despliega de izquierda a derecha.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.highlight"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 80,
+        "default": "Idea clave"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#111827"
+      },
+      "marker": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del marcador",
+        "default": "#ffe600"
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño",
+        "minimum": 0.03,
+        "maximum": 0.2,
+        "default": 0.07
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

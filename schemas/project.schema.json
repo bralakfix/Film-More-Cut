@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/project.schema.json",
+  "title": "ProjectDocument",
+  "description": "Documento canónico de un proyecto (v2: vínculos entre clips y transformaciones). Se guarda dentro del archivo .vedit (SQLite).",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "created_at", "settings", "media", "timeline"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 4 },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "type": "string", "minLength": 1 },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "settings": {
+      "type": "object",
+      "required": ["width", "height", "fps", "sample_rate"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 16 },
+        "height": { "type": "integer", "minimum": 16 },
+        "fps": { "$ref": "common.schema.json#/$defs/rational" },
+        "sample_rate": { "enum": [44100, 48000] },
+        "editing_profile": { "type": ["object", "null"], "description": "Instantánea del perfil aplicado." },
+        "channel": { "type": ["string", "null"], "maxLength": 60, "description": "Canal o tipo de video del proyecto: elige qué reglas de la memoria se aplican." },
+        "format_locked": { "type": "boolean", "description": "La resolución y los fps se eligieron al crear el proyecto: el primer vídeo no los cambia." },
+        "export": { "type": ["object", "null"] }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/media" }
+    },
+    "timeline": { "$ref": "#/$defs/timeline" },
+    "sequences": {
+      "type": "array",
+      "description": "Secuencias anidadas (v4): montajes con sus propias pistas que se usan como clips compuestos en la línea de tiempo principal o en otra secuencia.",
+      "items": { "$ref": "#/$defs/sequence" }
+    },
+    "captions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/captionSet" }
+    },
+    "caption_style": {
+      "description": "Estilo único de los subtítulos del proyecto (se normaliza en vedit_engine.captions.style).",
+      "type": "object"
+    },
+    "comments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/comment" }
+    },
+    "media_folders": {
+      "type": "array",
+      "description": "Carpetas de la biblioteca de medios (existen aunque estén vacías). Los archivos no se mueven.",
+      "maxItems": 200,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+    },
+    "versions": {
+      "type": "array",
+      "description": "Versiones alternativas del montaje (instantáneas de la línea de tiempo): manuales o generadas (corta, limpia).",
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/version" }
+    }
+  },
+  "$defs": {
+    "animation_slot": {
+      "type": "object",
+      "required": ["preset", "name", "duration", "tracks"],
+      "additionalProperties": false,
+      "properties": {
+        "preset": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "duration": { "$ref": "common.schema.json#/$defs/flicks", "description": "Duración de la entrada o la salida; en un bucle, la de un ciclo." },
+        "tracks": { "type": "object", "additionalProperties": { "$ref": "animation-preset.schema.json#/$defs/curve" } }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["id", "name", "kind", "created_at", "duration", "tracks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "enum": ["manual", "short", "clean"] },
+        "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "note": { "type": ["string", "null"], "maxLength": 400 },
+        "duration": { "$ref": "common.schema.json#/$defs/flicks" },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
+        "markers": {
+          "type": "array",
+          "description": "Marcadores de la línea de tiempo (Fase 10): instante, nombre, color y comentario.",
+          "items": {
+            "type": "object",
+            "required": ["id", "time", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "time": { "$ref": "common.schema.json#/$defs/flicks" },
+              "name": { "type": "string", "maxLength": 200 },
+              "color": { "enum": ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "gray"] },
+              "comment": { "type": "string", "maxLength": 2000 }
+            }
+          }
+        },
+        "meta": { "type": "object", "description": "Cómo se generó: objetivo, frases quitadas, método de puntuación, etc." }
+      }
+    },
+    "comment": {
+      "description": "Comentario de revisión anclado al tiempo de ORIGEN del medio, para que sobreviva a las ediciones.",
+      "type": "object",
+      "required": ["id", "text", "type", "status", "created_at", "project_version", "timeline_time"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "type": { "enum": ["general", "cut", "captions", "audio", "graphic", "color", "other"] },
+        "status": { "enum": ["pending", "processed", "accepted", "rejected"] },
+        "result": { "type": ["string", "null"], "description": "Qué pasó al procesar el comentario." },
+        "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "project_version": { "type": "integer", "minimum": 0, "description": "Versión del proyecto al crearlo." },
+        "author": { "enum": ["user"], "default": "user" },
+        "timeline_time": { "$ref": "common.schema.json#/$defs/flicks", "description": "Última posición conocida." },
+        "duration": { "$ref": "common.schema.json#/$defs/flicks", "description": "Tramo señalado desde su instante (sin él, un punto)." },
+        "attachment": {
+          "description": "Imagen importada al proyecto o sticker incluido que el comentario pide poner (etapa 11 del plan A–H).",
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["image", "sticker"] },
+            "media_id": { "type": "string" },
+            "template": { "type": "string" },
+            "position": { "enum": ["top_left", "top", "top_right", "left", "center", "right", "bottom_left", "bottom", "bottom_right"] }
+          }
+        },
+        "anchor": {
+          "type": ["object", "null"],
+          "required": ["media_id", "source_time"],
+          "additionalProperties": false,
+          "properties": {
+            "media_id": { "type": "string" },
+            "clip_id": { "type": ["string", "null"] },
+            "source_time": { "$ref": "common.schema.json#/$defs/flicks" }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["id", "path", "kind", "fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "path": { "type": "string", "description": "Ruta absoluta al original; nunca se modifica." },
+        "kind": { "enum": ["video", "audio", "image"] },
+        "fingerprint": { "type": "string" },
+        "duration": { "$ref": "common.schema.json#/$defs/flicks" },
+        "probe": { "type": "object", "description": "Metadatos normalizados de ffprobe." },
+        "proxy": { "type": ["string", "null"] },
+        "origin": { "$ref": "common.schema.json#/$defs/origin" },
+        "sections": {
+          "type": "array",
+          "description": "Secciones guardadas del medio original (tramos con nombre en tiempo de origen). El medio no cambia.",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "start", "end"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/id" },
+              "name": { "type": "string" },
+              "start": { "$ref": "common.schema.json#/$defs/flicks" },
+              "end": { "$ref": "common.schema.json#/$defs/flicks" },
+              "origin": { "enum": ["user", "split", "highlight", "scene"] },
+              "score": { "type": "number" },
+              "reasons": { "type": "array", "items": { "type": "string" } },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "folder": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Carpeta de la biblioteca (una de media_folders)." },
+        "tags": { "type": "array", "description": "Etiquetas (hasta 20; lo comprueba la operación media.organize).", "items": { "type": "string", "minLength": 1, "maxLength": 30 } },
+        "favorite": { "type": "boolean" },
+        "reversed_from": { "type": "string", "description": "Vídeo invertido (reproducción inversa) generado a partir del medio con este id." },
+        "reversed_range": { "type": "object", "required": ["from", "to"], "additionalProperties": false, "description": "Tramo del original [from, to) que contiene este vídeo invertido: el instante r del invertido es to − r del original.", "properties": { "from": { "$ref": "common.schema.json#/$defs/flicks" }, "to": { "$ref": "common.schema.json#/$defs/flicks" } } },
+        "denoised_from": { "type": "string", "description": "Audio limpio por modelo generado a partir del medio con este id (se usa en lugar de su audio con el parámetro de clip audio_from)." },
+        "denoise": {
+          "type": "object",
+          "description": "Cómo se generó el audio limpio.",
+          "additionalProperties": false,
+          "properties": {
+            "model": { "type": "string" },
+            "atten_db": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["tracks"],
+      "additionalProperties": false,
+      "properties": {
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
+        "markers": {
+          "type": "array",
+          "description": "Marcadores de la línea de tiempo (Fase 10): instante, nombre, color y comentario.",
+          "items": {
+            "type": "object",
+            "required": ["id", "time", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "time": { "$ref": "common.schema.json#/$defs/flicks" },
+              "name": { "type": "string", "maxLength": 200 },
+              "color": { "enum": ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "gray"] },
+              "comment": { "type": "string", "maxLength": 2000 }
+            }
+          }
+        }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "required": ["id", "name", "tracks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["id", "kind", "clips"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["video", "audio", "music", "voice", "caption", "graphics"] },
+        "name": { "type": "string" },
+        "locked": { "type": "boolean", "default": false },
+        "muted": { "type": "boolean", "default": false },
+        "solo": { "type": "boolean", "default": false },
+        "hidden": { "type": "boolean", "default": false },
+        "volume_db": { "type": "number", "default": 0 },
+        "pan": { "type": "number", "minimum": -1, "maximum": 1, "default": 0, "description": "Panorámica de la pista: −1 izquierda, 1 derecha." },
+        "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "required": ["id", "timeline_start", "duration"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "media_id": { "type": ["string", "null"] },
+        "source_in": { "$ref": "common.schema.json#/$defs/flicks" },
+        "timeline_start": { "$ref": "common.schema.json#/$defs/flicks" },
+        "duration": { "$ref": "common.schema.json#/$defs/flicks" },
+        "speed": { "$ref": "common.schema.json#/$defs/rational" },
+        "params": { "type": "object", "description": "Transformación, opacidad, color, audio, efectos." },
+        "automation": {
+          "type": "object",
+          "description": "Keyframes por parámetro: { 'opacity': [{t, v, ease}] }.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["t", "v"],
+              "properties": {
+                "t": { "$ref": "common.schema.json#/$defs/flicks" },
+                "v": {},
+                "ease": { "enum": ["linear", "hold", "ease_in", "ease_out", "ease_in_out", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic", "bezier", "custom"] },
+                "curve": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "Curva Bézier editable (ease = custom): [x1, y1, x2, y2] como cubic-bezier de CSS." }
+              }
+            }
+          }
+        },
+        "animations": {
+          "type": "object",
+          "description": "Animaciones de entrada, salida y bucle (ADR-0018). Cada una lleva una copia del preset; sus keyframes se generan en `automation` y se vuelven a generar al recortar o cambiar la duración. `base` guarda los keyframes propios del usuario de los parámetros animados.",
+          "additionalProperties": false,
+          "properties": {
+            "in": { "$ref": "#/$defs/animation_slot" },
+            "out": { "$ref": "#/$defs/animation_slot" },
+            "loop": { "$ref": "#/$defs/animation_slot" },
+            "base": {
+              "type": "object",
+              "additionalProperties": { "type": "array" }
+            }
+          }
+        },
+        "origin": { "$ref": "common.schema.json#/$defs/origin" },
+        "link": { "type": "string", "minLength": 1, "description": "Vínculo: los clips con el mismo valor (p. ej. un vídeo y su audio separado) se mueven, recortan, dividen y eliminan juntos." },
+        "sequence": { "type": "string", "minLength": 1, "description": "Clip compuesto (v4): id de una de las secuencias del proyecto (`sequences`); va en una pista de vídeo, sin medio (`media_id` nulo), y su imagen y su sonido son el montaje de esa secuencia. `source_in` es el instante de la secuencia en el que empieza." },
+        "group": { "type": "string", "minLength": 1, "description": "Grupo (v3): los clips con el mismo valor, de cualquier pista y momento, se seleccionan, mueven, copian y eliminan juntos; cada uno se recorta por separado." },
+        "range_effects": {
+          "type": "array",
+          "description": "Efectos por tramo (etapa 12 del plan A–H) que afectan a este clip: id del efecto, tipo y valor anterior para poder quitarlo.",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "enum": ["color", "volume", "speed"] },
+              "prev": {}
+            }
+          }
+        },
+        "ramp": {
+          "type": "object",
+          "description": "Este clip es un escalón de una rampa de velocidad: id de la rampa, posición y número de escalones.",
+          "required": ["id", "index", "of"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "index": { "type": "integer", "minimum": 0 },
+            "of": { "type": "integer", "minimum": 2 },
+            "ease": { "enum": ["linear", "smooth"] },
+            "points": { "type": "array", "description": "Puntos {at, speed} con los que se creó la rampa (para volver a editarla)." }
+          }
+        },
+        "name": { "type": "string", "description": "Etiqueta del clip (p. ej. el nombre de la plantilla de un gráfico)." },
+        "scene": { "$ref": "scene.schema.json", "description": "Escena de un clip de una pista de gráficos." },
+        "template": {
+          "type": "object",
+          "description": "Plantilla de la que viene la escena: si cambia la duración del clip, la escena se rehace con estos parámetros.",
+          "required": ["id"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "params": { "type": "object" },
+            "duration": { "$ref": "common.schema.json#/$defs/flicks" },
+            "aspect": { "type": "number" }
+          }
+        },
+        "transition": {
+          "type": "object",
+          "description": "Transición desde el clip anterior de la pista (pegado a éste): plugin, duración y parámetros.",
+          "required": ["plugin", "duration"],
+          "additionalProperties": false,
+          "properties": {
+            "plugin": { "type": "string" },
+            "duration": { "$ref": "common.schema.json#/$defs/flicks" },
+            "params": { "type": "object" }
+          }
+        }
+      }
+    },
+    "captionSet": {
+      "description": "Subtítulos de UN medio. Las palabras viven en TIEMPO DE ORIGEN y se proyectan sobre el montaje: si se corta o mueve el video, los subtítulos siguen al contenido.",
+      "type": "object",
+      "required": ["id", "media_id", "segments"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "media_id": { "type": "string" },
+        "language": { "type": ["string", "null"] },
+        "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "source": { "type": "object", "description": "Cómo se generó: motor, modelo, idioma detectado, parámetros." },
+        "segments": { "type": "array", "items": { "$ref": "#/$defs/captionSegment" } },
+        "speakers": {
+          "description": "Color del texto de cada hablante (por su nombre, el de captionWord.speaker).",
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": ["name", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+            }
+          }
+        }
+      }
+    },
+    "captionSegment": {
+      "description": "Un subtítulo (cue). Su inicio y fin salen de sus palabras salvo que se ajusten a mano (start/end).",
+      "type": "object",
+      "required": ["id", "words"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "start": { "$ref": "common.schema.json#/$defs/flicks", "description": "Ajuste manual de entrada (tiempo de origen)." },
+        "end": { "$ref": "common.schema.json#/$defs/flicks", "description": "Ajuste manual de salida (tiempo de origen)." },
+        "words": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/captionWord" } }
+      }
+    },
+    "captionWord": {
+      "type": "object",
+      "required": ["id", "text", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "text": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "common.schema.json#/$defs/flicks" },
+        "end": { "$ref": "common.schema.json#/$defs/flicks" },
+        "probability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "uncertain": { "type": "boolean", "description": "Palabra dudosa: el modelo no estaba seguro; requiere revisión." },
+        "emphasis": { "type": "boolean", "description": "Palabra resaltada a propósito." },
+        "speaker": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+﻿{
+    "id":  "clasico",
+    "builtin":  true,
+    "description":  "Blanco con contorno negro, abajo. Limpio y legible sobre casi cualquier fondo.",
+    "preset":  "clasico",
+    "name":  "Clásico",
+    "font":  "Montserrat",
+    "bold":  true,
+    "size":  5.2,
+    "color":  "#FFFFFF",
+    "outline":  0.14,
+    "mode":  "conventional",
+    "position":  "bottom",
+    "margin_v":  8,
+    "animation_in":  "none"
+}

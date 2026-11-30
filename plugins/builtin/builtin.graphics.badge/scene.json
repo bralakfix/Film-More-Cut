@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "name": "Insignia animada",
+  "nodes": [
+    {
+      "id": "badge-group",
+      "type": "group",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.2,
+            "ease": "ease_out_back"
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1.0,
+            "ease": "bezier"
+          },
+          {
+            "t": {
+              "$sec": 1.2
+            },
+            "v": 1.06,
+            "ease": "bezier"
+          },
+          {
+            "t": {
+              "$sec": 2.0
+            },
+            "v": 1.0
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.3
+            },
+            "v": 1,
+            "ease": "ease_in"
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "badge-ring",
+          "type": "shape",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0,
+          "width": 0.2,
+          "height": 0.2,
+          "stroke": {
+            "color": {
+              "$param": "fill"
+            },
+            "width": 0.008
+          }
+        },
+        {
+          "id": "badge-disc",
+          "type": "shape",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0,
+          "width": 0.165,
+          "height": 0.165,
+          "fill": {
+            "$param": "fill"
+          }
+        },
+        {
+          "id": "badge-label",
+          "type": "text",
+          "text": {
+            "$param": "label"
+          },
+          "font": "Montserrat",
+          "style": "Bold",
+          "color": {
+            "$param": "color"
+          },
+          "size": 0.036,
+          "x": 0,
+          "y": 0,
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

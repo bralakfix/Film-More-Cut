@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "name": "Sticker: destello estelar",
+  "nodes": [
+    {
+      "id": "star-group",
+      "type": "group",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.1
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1.0
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0.1,
+            "ease": "ease_in_cubic"
+          }
+        ],
+        "rotation": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": -45
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 0,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "ray-h",
+          "type": "shape",
+          "shape": "line",
+          "x": 0.42,
+          "y": 0.5,
+          "dx": 0.16,
+          "dy": 0.0,
+          "stroke": {
+            "color": {
+              "$param": "color"
+            },
+            "width": 0.01
+          }
+        },
+        {
+          "id": "ray-v",
+          "type": "shape",
+          "shape": "line",
+          "x": 0.5,
+          "y": 0.42,
+          "dx": 0.0,
+          "dy": 0.16,
+          "stroke": {
+            "color": {
+              "$param": "color"
+            },
+            "width": 0.01
+          }
+        },
+        {
+          "id": "ray-d1",
+          "type": "shape",
+          "shape": "line",
+          "x": 0.45,
+          "y": 0.45,
+          "dx": 0.1,
+          "dy": 0.1,
+          "stroke": {
+            "color": {
+              "$param": "color"
+            },
+            "width": 0.008
+          }
+        },
+        {
+          "id": "ray-d2",
+          "type": "shape",
+          "shape": "line",
+          "x": 0.45,
+          "y": 0.55,
+          "dx": 0.1,
+          "dy": -0.1,
+          "stroke": {
+            "color": {
+              "$param": "color"
+            },
+            "width": 0.008
+          }
+        },
+        {
+          "id": "star-core",
+          "type": "shape",
+          "shape": "ellipse",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.055,
+          "height": 0.055,
+          "fill": {
+            "$param": "core_color"
+          }
+        }
+      ]
+    }
+  ]
+}

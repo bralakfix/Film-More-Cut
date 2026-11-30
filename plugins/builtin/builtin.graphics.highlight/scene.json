@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "name": "Frase resaltada",
+  "nodes": [
+    {
+      "id": "phrase",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": {
+        "$param": "size"
+      },
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "ax": 0.5,
+      "max_width_frac": 0.8,
+      "align": "center",
+      "bg": {
+        "color": {
+          "$param": "marker"
+        },
+        "padding": 0.014,
+        "radius": 0.01
+      },
+      "keys": {
+        "scale_x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.02
+          },
+          {
+            "t": {
+              "$sec": 0.5
+            },
+            "v": 1,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

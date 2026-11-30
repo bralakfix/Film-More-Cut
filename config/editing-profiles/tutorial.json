@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "tutorial",
+  "name": "Tutorial de software o producto",
+  "description": "Explicación paso a paso con voz en off o pantalla: ritmo medio, subtítulos claros y rótulos para los pasos.",
+  "version": "1.0.0",
+  "tone": "Claro y ordenado. Cada paso se entiende solo; las pausas largas se acortan.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "balanced"
+  },
+  "captions": {
+    "preset": "caja-oscura"
+  },
+  "audio": {
+    "loudness_lufs": -16,
+    "duck_db": -18,
+    "denoise_db": 8
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 5,
+    "ken_burns": false,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.3
+    }
+  },
+  "graphics": {
+    "accent": "#16a34a",
+    "text_color": "#ffffff",
+    "panel": "#0f172a",
+    "font": "Montserrat"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 2.5
+  }
+}

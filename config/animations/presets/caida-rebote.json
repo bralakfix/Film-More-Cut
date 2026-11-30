@@ -1,0 +1,46 @@
+{
+  "id": "caida-rebote",
+  "name": "Caída con rebote",
+  "description": "El clip cae desde arriba y rebota suavemente antes de asentarse.",
+  "kind": "in",
+  "default_duration": 0.65,
+  "tracks": {
+    "y": [
+      {
+        "u": 0,
+        "v": -0.6,
+        "ease": "ease_in"
+      },
+      {
+        "u": 0.55,
+        "v": 0.04,
+        "ease": "ease_out"
+      },
+      {
+        "u": 0.8,
+        "v": -0.02,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ],
+    "opacity": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_out"
+      },
+      {
+        "u": 0.35,
+        "v": 1,
+        "ease": "linear"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "giro-salida",
+  "name": "Salida con giro",
+  "description": "El clip gira suavemente mientras se vuelve transparente al salir.",
+  "kind": "out",
+  "default_duration": 0.6,
+  "tracks": {
+    "rotation": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_cubic"
+      },
+      {
+        "u": 1,
+        "v": 18
+      }
+    ],
+    "opacity": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

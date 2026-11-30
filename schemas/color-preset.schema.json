@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/color-preset.schema.json",
+  "title": "ColorPreset",
+  "description": "Ajuste preestablecido de color (punto de partida editable). Con `camera` puede ofrecerse como perfil sugerido para una cámara.",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "color"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "color": {
+      "type": "object",
+      "description": "Mismos parámetros que `clip.params.color` (se validan además con las reglas del motor).",
+      "additionalProperties": false,
+      "properties": {
+        "exposure": { "type": "number" },
+        "temperature": { "type": "number" },
+        "tint": { "type": "number" },
+        "shadows": { "type": "number" },
+        "highlights": { "type": "number" },
+        "contrast": { "type": "number" },
+        "saturation": { "type": "number" },
+        "lut": { "type": "string" },
+        "lut_strength": { "type": "number" },
+        "curve": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "description": "Cuándo sugerir este preset: marca y/o parte del modelo (sin distinguir mayúsculas).",
+      "additionalProperties": false,
+      "properties": { "make": { "type": "string" }, "model_contains": { "type": "string" } }
+    }
+  }
+}

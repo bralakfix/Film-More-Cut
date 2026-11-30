@@ -1,0 +1,25 @@
+{
+  "id": "parpadeo-suave",
+  "name": "Parpadeo suave",
+  "description": "La opacidad baja y vuelve al máximo de manera rítmica.",
+  "kind": "loop",
+  "default_duration": 1.0,
+  "tracks": {
+    "opacity": [
+      {
+        "u": 0,
+        "v": 1,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.5,
+        "v": 0.35,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "name": "Recuadro",
+  "nodes": [
+    {
+      "id": "box",
+      "type": "shape",
+      "shape": "rect",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "width_frac": {
+        "$param": "width"
+      },
+      "height_frac": {
+        "$param": "height"
+      },
+      "radius": 0.012,
+      "stroke": {
+        "color": {
+          "$param": "color"
+        },
+        "width": {
+          "$param": "thickness"
+        }
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1.12
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.25
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/job.schema.json",
+  "title": "Job",
+  "description": "Trabajo de fondo en la cola (M17).",
+  "type": "object",
+  "required": ["id", "type", "status", "created_at", "params", "progress"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "type": { "type": "string", "description": "p. ej. media.proxy, asr.transcribe, render.export" },
+    "project_id": { "type": ["string", "null"] },
+    "status": { "enum": ["queued", "running", "cancelling", "cancelled", "failed", "done"] },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "started_at": { "type": ["string", "null"], "format": "date-time" },
+    "finished_at": { "type": ["string", "null"], "format": "date-time" },
+    "params": { "type": "object" },
+    "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+    "eta_s": { "type": ["number", "null"], "minimum": 0 },
+    "message": { "type": ["string", "null"] },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gpu": { "type": "integer", "minimum": 0, "description": "Cupo de GPU (la cola usa este; ver jobs/queue.py)." },
+        "gpu_vram_mb": { "type": "integer", "minimum": 0, "description": "Reservado; la cola todavía no lo usa." },
+        "cpu_heavy": { "type": "integer", "minimum": 0 },
+        "disk_io": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "retryable": { "type": "boolean", "description": "Su tipo se puede reintentar desde Tareas (si falló o se canceló)." },
+    "retry_of": { "type": "string", "description": "Tarea de la que esta es un reintento." },
+    "retried_by": { "type": "string", "description": "Reintento que se hizo de esta tarea (solo se reintenta una vez)." },
+    "checkpoint": { "type": ["object", "null"], "description": "Estado para reanudar." },
+    "cache_key": { "type": ["string", "null"] },
+    "result": { "type": ["object", "null"] },
+    "error": {
+      "type": ["object", "null"],
+      "required": ["code", "user_message"],
+      "properties": {
+        "code": { "type": "string" },
+        "user_message": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    }
+  }
+}

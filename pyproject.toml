@@ -1,0 +1,53 @@
+[project]
+name = "claude-edicion"
+version = "0.1.0"
+description = "Editor de video inteligente con IA local (espacio de trabajo)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["vedit-engine", "vedit-ai", "vedit-backend"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+    "httpx>=0.27",
+    "import-linter>=2",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["engine", "ai", "backend"]
+
+[tool.uv.sources]
+vedit-engine = { workspace = true }
+vedit-ai = { workspace = true }
+vedit-backend = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+markers = [
+    "integration: usa herramientas reales del entorno (FFmpeg, GPU)",
+]
+
+[tool.ruff]
+extend-exclude = ["entrega", "build", "cache", "tools", "temp"]  # copias del programa empaquetado: no son código del proyecto
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# El formateador ajusta el código; los textos en español (mensajes, documentación) pueden superar la línea.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vedit_core", "vedit_engine", "vedit_ai", "vedit_backend"]
+
+[tool.importlinter]
+root_packages = ["vedit_core", "vedit_engine", "vedit_ai", "vedit_backend"]
+
+[[tool.importlinter.contracts]]
+name = "Capas: core <- engine <- ai <- backend"
+type = "layers"
+layers = ["vedit_backend", "vedit_ai", "vedit_engine", "vedit_core"]

@@ -1,0 +1,30 @@
+{
+  "id": "vaiven-horizontal",
+  "name": "Vaivén horizontal",
+  "description": "Desplazamiento suave hacia los lados en un ciclo continuo.",
+  "kind": "loop",
+  "default_duration": 1.6,
+  "tracks": {
+    "x": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.25,
+        "v": 0.05,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.75,
+        "v": -0.05,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

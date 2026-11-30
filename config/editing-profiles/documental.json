@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "documental",
+  "name": "Documental o video narrado",
+  "description": "Narración sobre imágenes y música: ritmo lento, zoom suave en las imágenes y transiciones largas.",
+  "version": "1.0.0",
+  "tone": "Contemplativo. Las imágenes respiran; la narración manda.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "conservative",
+    "min_pause_s": 1.5,
+    "keep_pause_s": 0.6
+  },
+  "captions": {
+    "preset": "clasico"
+  },
+  "audio": {
+    "loudness_lufs": -18,
+    "duck_db": -20,
+    "denoise_db": 6
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 7,
+    "ken_burns": true,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.8
+    }
+  },
+  "graphics": {
+    "accent": "#d4a017",
+    "text_color": "#f8fafc",
+    "panel": "#1c1917",
+    "font": "Lato"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 4.0
+  }
+}

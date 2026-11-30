@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "youtube-1080p",
+  "name": "YouTube 1080p (16:9)",
+  "description": "Horizontal Full HD, H.264, calidad alta. Para YouTube y la mayoría de reproductores.",
+  "width": 1920,
+  "height": 1080,
+  "fps": null,
+  "encoder": "libx264",
+  "quality": "high",
+  "bitrate_kbps": null,
+  "fit": "contain",
+  "audio_bitrate_kbps": 192,
+  "container": "mp4"
+}

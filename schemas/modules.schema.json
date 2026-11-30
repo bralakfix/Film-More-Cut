@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/modules.schema.json",
+  "title": "ModuleRegistry",
+  "description": "Estado verificable de cada módulo de la arquitectura.",
+  "type": "object",
+  "required": ["schema_version", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "phase", "depends_on", "location"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^M\\d{2}$" },
+          "name": { "type": "string" },
+          "status": { "enum": ["planned", "in_development", "implemented", "tested", "blocked"] },
+          "phase": { "type": "integer", "minimum": 0, "maximum": 9 },
+          "depends_on": { "type": "array", "items": { "type": "string", "pattern": "^M\\d{2}$" } },
+          "location": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

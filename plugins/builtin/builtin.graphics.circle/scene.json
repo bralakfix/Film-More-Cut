@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "name": "Círculo de resalte",
+  "nodes": [
+    {
+      "id": "circle",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "width": {
+        "$param": "size"
+      },
+      "height": {
+        "$param": "size"
+      },
+      "stroke": {
+        "color": {
+          "$param": "color"
+        },
+        "width": {
+          "$param": "thickness"
+        }
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.5
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.2
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+﻿{
+    "id":  "minimalista",
+    "builtin":  true,
+    "description":  "Texto fino con sombra suave, sin contorno. Discreto.",
+    "preset":  "minimalista",
+    "name":  "Minimalista",
+    "font":  "Open Sans",
+    "bold":  false,
+    "size":  4.4,
+    "color":  "#FFFFFF",
+    "outline":  0,
+    "shadow":  0.06,
+    "mode":  "conventional",
+    "position":  "bottom",
+    "margin_v":  7,
+    "animation_in":  "fade",
+    "animation_out":  "fade"
+}

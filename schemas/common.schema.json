@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/common.schema.json",
+  "title": "Tipos comunes",
+  "$defs": {
+    "flicks": {
+      "description": "Tiempo entero en flicks (1/705600000 s). Ver ADR-05.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "signedFlicks": {
+      "type": "integer"
+    },
+    "rational": {
+      "description": "Número racional exacto, p. ej. fps 30000/1001.",
+      "type": "object",
+      "required": ["num", "den"],
+      "additionalProperties": false,
+      "properties": {
+        "num": { "type": "integer", "minimum": 0 },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "origin": {
+      "description": "Procedencia de un elemento; la UI la muestra siempre.",
+      "enum": ["user", "ai_suggested", "ai_generated", "template", "simulated"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

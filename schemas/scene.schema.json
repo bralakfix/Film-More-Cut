@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/scene.schema.json",
+  "title": "Scene",
+  "description": "Escena de gráficos (M09): texto, formas, imágenes y grupos con keyframes. Posiciones x/y como fracción del cuadro; tamaños en unidades de alto (1 = alto del cuadro); tiempos en flicks desde el inicio de la escena. Las reglas semánticas (fuentes, rangos, ids únicos) las comprueba el motor.",
+  "type": "object",
+  "required": ["schema_version", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "name": { "type": "string" },
+    "background": { "$ref": "#/$defs/color" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+    "ease": {
+      "enum": ["linear", "hold", "ease_in", "ease_out", "ease_in_out", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic", "ease_out_back", "bezier"]
+    },
+    "keyframe": {
+      "type": "object",
+      "required": ["t", "v"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "$ref": "common.schema.json#/$defs/flicks" },
+        "v": { "type": "number" },
+        "ease": { "$ref": "#/$defs/ease" }
+      }
+    },
+    "keys": {
+      "description": "Curvas de keyframes por propiedad numérica.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } }
+    },
+    "stroke": {
+      "type": "object",
+      "required": ["color", "width"],
+      "additionalProperties": false,
+      "properties": { "color": { "$ref": "#/$defs/color" }, "width": { "type": "number", "minimum": 0 } }
+    },
+    "nodeBase": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["text", "shape", "image", "group", "path"] },
+        "name": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "start": { "$ref": "common.schema.json#/$defs/flicks" },
+        "end": { "$ref": "common.schema.json#/$defs/flicks" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "ax": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ay": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rotation": { "type": "number" },
+        "scale": { "type": "number", "minimum": 0 },
+        "scale_x": { "type": "number", "minimum": 0 },
+        "scale_y": { "type": "number", "minimum": 0 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "width_frac": { "type": "number", "minimum": 0 },
+        "height_frac": { "type": "number", "minimum": 0 },
+        "size": { "type": "number", "minimum": 0 },
+        "value": { "type": "number" },
+        "draw": { "type": "number", "minimum": 0, "maximum": 1 },
+        "curve": { "type": "number", "minimum": -1, "maximum": 1 },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "keys": { "$ref": "#/$defs/keys" }
+      }
+    },
+    "textNode": {
+      "allOf": [{ "$ref": "#/$defs/nodeBase" }],
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "type": "string", "maxLength": 400 },
+        "font": { "type": "string" },
+        "style": { "enum": ["Regular", "Bold", "Italic"] },
+        "color": { "$ref": "#/$defs/color" },
+        "align": { "enum": ["left", "center", "right"] },
+        "line_height": { "type": "number" },
+        "max_width_frac": { "type": "number" },
+        "decimals": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "stroke": { "$ref": "#/$defs/stroke" },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "blur": { "type": "number" },
+            "dx": { "type": "number" },
+            "dy": { "type": "number" }
+          }
+        },
+        "bg": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "padding": { "type": "number" },
+            "radius": { "type": "number" }
+          }
+        }
+      }
+    },
+    "shapeNode": {
+      "allOf": [{ "$ref": "#/$defs/nodeBase" }],
+      "properties": {
+        "type": { "const": "shape" },
+        "shape": { "enum": ["rect", "ellipse", "line", "arrow"] },
+        "fill": { "$ref": "#/$defs/color" },
+        "stroke": { "$ref": "#/$defs/stroke" },
+        "radius": { "type": "number", "minimum": 0 },
+        "head": { "type": "number", "minimum": 0 }
+      }
+    },
+    "imageNode": {
+      "allOf": [{ "$ref": "#/$defs/nodeBase" }],
+      "properties": {
+        "type": { "const": "image" },
+        "src": { "type": "string" },
+        "fit": { "enum": ["contain", "cover"] },
+        "radius": { "type": "number", "minimum": 0 }
+      }
+    },
+    "groupNode": {
+      "allOf": [{ "$ref": "#/$defs/nodeBase" }],
+      "properties": {
+        "type": { "const": "group" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+      }
+    },
+    "pathPoint": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "in_x": { "type": "number" },
+        "in_y": { "type": "number" },
+        "out_x": { "type": "number" },
+        "out_y": { "type": "number" }
+      }
+    },
+    "pathNode": {
+      "allOf": [{ "$ref": "#/$defs/nodeBase" }],
+      "required": ["id", "type", "points"],
+      "properties": {
+        "type": { "const": "path" },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/pathPoint" }
+        },
+        "closed": { "type": "boolean" },
+        "fill": { "$ref": "#/$defs/color" },
+        "stroke": { "$ref": "#/$defs/stroke" }
+      }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/textNode" },
+        { "$ref": "#/$defs/shapeNode" },
+        { "$ref": "#/$defs/imageNode" },
+        { "$ref": "#/$defs/groupNode" },
+        { "$ref": "#/$defs/pathNode" }
+      ]
+    }
+  }
+}

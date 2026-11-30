@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "name": "Texto: rebote elástico",
+  "nodes": [
+    {
+      "id": "bounce-text",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "color"
+      },
+      "size": {
+        "$param": "size"
+      },
+      "x": 0.5,
+      "y": {
+        "$param": "y"
+      },
+      "align": "center",
+      "max_width_frac": 0.88,
+      "stroke": {
+        "color": {
+          "$param": "stroke_color"
+        },
+        "width": 0.006
+      },
+      "shadow": {
+        "color": "#000000",
+        "blur": 0.014,
+        "dx": 0,
+        "dy": 0.005
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.2
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1.0
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0.6,
+            "ease": "ease_in_cubic"
+          }
+        ],
+        "rotation": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": -8
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0,
+            "ease": "ease_in"
+          }
+        ]
+      }
+    }
+  ]
+}

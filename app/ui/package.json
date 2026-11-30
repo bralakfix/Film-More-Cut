@@ -1,0 +1,30 @@
+{
+  "name": "@vedit/ui",
+  "private": true,
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build -c vite.scene.config.ts",
+    "build:scene": "vite build -c vite.scene.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:types": "node scripts/gen-types.mjs"
+  },
+  "dependencies": {
+    "jassub": "2.5.23",
+    "lucide-react": "1.57.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.1.2",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}

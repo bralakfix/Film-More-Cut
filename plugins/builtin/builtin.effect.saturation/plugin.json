@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.saturation",
+  "name": "Saturación",
+  "description": "Intensifica o apaga los colores (0 = blanco y negro, 1 = original).",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.saturation"
+  ],
+  "dependencies": [
+    "filter.hue"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "number",
+        "title": "Saturación",
+        "minimum": 0,
+        "maximum": 3,
+        "default": 1.5
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "hue=s={amount}",
+    "preview_shader": "saturation.glsl",
+    "alpha": false,
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

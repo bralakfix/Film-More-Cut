@@ -1,0 +1,22 @@
+﻿{
+    "id":  "creador-resaltado",
+    "builtin":  true,
+    "description":  "Estilo de creador de contenido: mayúsculas grandes, la palabra que se dice se resalta en amarillo y entra con un pequeño rebote.",
+    "preset":  "creador-resaltado",
+    "name":  "Creador (palabra resaltada)",
+    "font":  "Montserrat",
+    "bold":  true,
+    "uppercase":  true,
+    "size":  6.2,
+    "color":  "#FFFFFF",
+    "highlight_color":  "#FFD400",
+    "highlight_scale":  1.08,
+    "outline":  0.16,
+    "shadow":  0.04,
+    "mode":  "highlight",
+    "position":  "bottom",
+    "margin_v":  16,
+    "max_chars":  26,
+    "max_lines":  2,
+    "animation_in":  "pop"
+}

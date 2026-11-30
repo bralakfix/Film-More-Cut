@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vedit.local/schemas/plugin-manifest.schema.json",
+  "title": "PluginManifest",
+  "description": "Manifiesto plugin.json de una extensión.",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "version", "type", "core_api", "entry", "permissions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "description": "Identificador con puntos, p. ej. builtin.transition.crossfade"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "type": {
+      "enum": ["effect", "transition", "graphics_template", "audio_processor", "ai_tool", "exporter"]
+    },
+    "core_api": {
+      "description": "Rango de versiones del API del núcleo compatible: min <= v < max_exclusive.",
+      "type": "object",
+      "required": ["min", "max_exclusive"],
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+        "max_exclusive": { "type": "string", "pattern": "^\\d+\\.\\d+$" }
+      }
+    },
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "dependencies": {
+      "description": "Capacidades o plugins requeridos (por id).",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "config_schema": {
+      "description": "JSON Schema de los parámetros; la UI genera el formulario a partir de él.",
+      "type": "object"
+    },
+    "inputs": { "type": "array", "items": { "$ref": "#/$defs/port" } },
+    "outputs": { "type": "array", "items": { "$ref": "#/$defs/port" } },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["fs.read:project", "fs.read:media", "fs.write:cache", "fs.write:temp", "fs.write:exports", "gpu", "network"]
+      }
+    },
+    "entry": {
+      "oneOf": [
+        {
+          "description": "Plugin declarativo: solo datos, nunca ejecuta código.",
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "declarative" },
+            "ffmpeg_filter": { "type": "string", "description": "Plantilla de filtro con {parametros}." },
+            "preview_shader": { "type": "string", "description": "Archivo GLSL relativo al plugin." },
+            "scene": { "type": "string", "description": "Escena de motion graphics relativa al plugin." },
+            "alpha": { "type": "boolean", "description": "La salida del efecto lleva canal alfa (transparencia)." },
+            "preview": {
+              "enum": ["exact", "approximate", "none"],
+              "description": "Fidelidad del shader de vista previa respecto a la exportación con FFmpeg; «none» = el efecto solo se ve al exportar (filtros que miran varios fotogramas)."
+            }
+          }
+        },
+        {
+          "description": "Plugin con código: subproceso aislado, requiere aprobación explícita.",
+          "type": "object",
+          "required": ["kind", "module"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "python" },
+            "module": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$" },
+            "timeout_s": { "type": "integer", "minimum": 1, "maximum": 86400 },
+            "max_memory_mb": { "type": "integer", "minimum": 64 }
+          }
+        }
+      ]
+    },
+    "tests": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["video", "audio", "image", "captions", "timeline", "scene", "params", "text"] }
+      }
+    }
+  }
+}

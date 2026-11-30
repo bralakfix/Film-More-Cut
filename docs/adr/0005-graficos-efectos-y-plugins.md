@@ -1,0 +1,39 @@
+# ADR-0005 · Gráficos, efectos, transiciones y plugins (Fase 6)
+
+Fecha: 2026-10-22 · Estado: aceptada
+
+## Decisiones
+
+### Plugins declarativos y su modelo de seguridad
+1. **Un efecto o una transición es una plantilla de filtro de FFmpeg con huecos tipados**, más un shader GLSL de vista previa y un esquema de parámetros. No hay código. Añadir uno es dejar una carpeta con `plugin.json` en `plugins/user/`; el núcleo no se toca (hay una prueba que lo demuestra con un efecto y una transición nuevos).
+2. **Lista cerrada de filtros.** Solo se admiten filtros «puros» (blur, hue, chromakey, xfade…); `movie`, `subtitles`, `drawtext`, `sendcmd`, etc. se rechazan. `lut3d` lee un archivo, así que exige el permiso `fs.read:project` o `fs.read:media`: **un plugin con permisos insuficientes se rechaza** con el motivo. Los valores de los parámetros se validan contra el esquema (número en su rango, opción de una lista, color `#RRGGBB`) antes de sustituirse: ni la plantilla ni el usuario pueden inyectar filtros ni rutas. Los textos libres solo existen en las plantillas de gráficos (se dibujan, nunca llegan a FFmpeg).
+3. **La lógica vive en el motor** (`vedit_engine.plugins`): el render, las escenas y el registro del backend usan exactamente las mismas reglas. El registro del backend solo añade la aprobación y la ejecución de plugins con código.
+4. **Plugins con código** (`ai_tool`, `exporter`): se ejecutan solo con aprobación explícita del usuario, ligada a un resumen (SHA-256) de TODOS los archivos del plugin: si cambia una línea, hay que aprobar otra vez. Se lanzan con el intérprete base (`python -I -S -X utf8`, sin los paquetes del editor) dentro de un **Job Object** de Windows: límite de memoria, un solo proceso activo (no pueden lanzar otros), tiempo máximo y muerte al cerrar. Reciben solo lo que sus permisos permiten (el proyecto con `fs.read:project`, una carpeta de caché con `fs.write:cache`); sin `network`, las conexiones se bloquean dentro del subproceso. **No es un sandbox absoluto**: un código malicioso podría leer archivos del disco o saltarse el bloqueo de red; por eso la aprobación es manual y la interfaz lo dice.
+
+### Escenas y plantillas de gráficos
+5. **Coordenadas independientes de la resolución:** posiciones como fracción del cuadro; todos los tamaños en «unidades de alto» (1 = alto del cuadro), con variantes `*_frac` para fracciones del ancho. Así un círculo es un círculo en 16:9, 9:16 o 1:1. Tiempos en flicks, keyframes con los mismos suavizados que el resto más tres para gráficos (`ease_in_cubic`, `ease_out_cubic`, `ease_out_back`).
+6. **Una escena se valida dos veces:** JSON Schema (`scene.schema.json`) y reglas semánticas del motor (ids únicos, fuentes instaladas, rangos, profundidad y tamaño máximos, orígenes de imagen seguros).
+7. **Las plantillas** (`graphics_template`) llevan una escena con huecos: `{"$param": …}`, `{"$sec": …}`, `{"$end": …}` (relativo al final del clip), `{"$add"|"$mul": […]}`. Un gráfico guarda su plantilla y sus parámetros **y** la escena ya generada; si cambia la duración del clip (recortar, dividir) la escena se rehace, de modo que la entrada y la salida animadas siempre quedan al principio y al final. Editar un elemento a mano lo desvincula de la plantilla.
+
+### Un solo dibujo para la vista previa y la exportación
+8. **El dibujo es TypeScript, una función pura de (escena, instante, tamaño)** sobre un lienzo 2D (`render/scene/draw.ts`). La vista previa lo llama sobre un `<canvas>`; la exportación lo llama dentro de una **ventana oculta de Electron** (Chromium con rasterizado por software y sin escalado: determinista) que devuelve PNG con transparencia. Un fotograma depende solo del instante: renderizado suelto o dentro de una secuencia da los mismos bytes.
+9. **La exportación no toca el servicio local:** el proceso de Electron en modo `--vedit-scene-job` solo lee las fuentes y las imágenes del trabajo (lista blanca), escribe los PNG y sale. Los fotogramas se guardan en una caché por contenido; una escena que no cambia durante el clip se dibuja **una vez**.
+10. **Color:** los PNG (RGB) pasan a YUV con `out_color_matrix=bt709` y se etiquetan, igual que el resto del montaje (lección de la Fase 5).
+
+### Efectos, máscaras y zoom
+11. **Orden por clip:** geometría (ajuste y escala fija) → color → efectos → **zoom/recorte** → máscara, opacidad y fundidos → posición. El zoom (estático o animado, estilo Ken Burns) rellena el cuadro de forma transparente hasta el lienzo, amplía con `scale … eval=frame` y recorta una ventana del tamaño original con `crop` centrada en el foco. `crop` solo conoce el ancho de la configuración, no el de cada fotograma, así que el tamaño ampliado se recalcula en su expresión (un error que se descubrió al medir contra recortes de referencia). La vista previa usa la misma fórmula como transformación CSS.
+12. **Máscara** (elipse o rectángulo con borde suave e inversión): una imagen PGM calculada con numpy que FFmpeg fusiona como canal alfa (`alphamerge`), combinada con la opacidad animada por multiplicación. El shader de la vista previa usa la misma fórmula (diferencia de alfa ≤ 1/255).
+13. **Fidelidad declarada:** cada shader de vista previa dice si es `exact` o `approximate` respecto al filtro de FFmpeg. Los de lógica simple (color, espejo, recortes y deslizamientos) se miden «exactos» (error medio ≤ 2,3/255, casi todo en bordes por el submuestreo de crominancia); desenfoque, enfoque y pixelado son aproximaciones. Los fundidos a negro y a blanco de FFmpeg no son lineales: sus curvas se **miden** (`scripts/measure_fades.py`) y el shader las interpola.
+
+### Transiciones
+14. **Una transición une un clip con el anterior pegado**, ocupa media duración a cada lado del corte y usa material de los DOS clips más allá de sus bordes (dos tramos extra leídos del origen, con el último/primer fotograma repetido si el medio se acaba). `xfade` los mezcla sobre un lienzo opaco y el resultado se superpone en la ventana; el montaje **no se acorta**. Si el clip anterior se mueve o recorta y deja de estar pegado, la transición se quita sola; al dividir, se queda en la primera mitad.
+15. **Restricciones:** los clips con transición no pueden tener fundidos propios, máscara, opacidad, posición ni zoom animado, ni efectos con transparencia (la ventana se compone aparte, sobre el lienzo). El audio baja y sube a través del corte; **no se superpone** (queda un valle en el corte: la prueba exige al menos −18 dB respecto al nivel normal).
+
+### Propuestas de gráficos con IA
+16. **Detectores deterministas + modelo de lenguaje que redacta.** Expresiones regulares en español encuentran cifras (%, millones, veces), pasos («primero/segundo/tercero»), comparaciones («antes… después»), presentaciones («me llamo…»), definiciones («se llama…») e ideas clave («lo más importante…»), con la evidencia en el texto. El modelo local (el Qwen3-8B de la Fase 4; **no se descargó nada nuevo**) solo escribe las etiquetas cortas y puede descartar una propuesta; la salida está limitada por JSON Schema y las cifras nunca las cambia el modelo. Las propuestas no modifican el proyecto: aceptar una es una operación deshacible `graphic.add` con `origin: ai_suggested`.
+
+## Limitaciones conocidas
+- Las escenas no incluyen video ni un editor visual de nodos (se editan por plantilla o por texto); no hay plantilla de interfaz simulada (`simulated`) ni gráficos de datos más allá de las barras.
+- La vista previa muestra desenfoque, enfoque, pixelado y chroma key de forma aproximada; las transiciones de la vista previa dibujan el color y los efectos del clip pero el audio de la transición solo baja y sube.
+- El zoom animado (+74 %), el chroma key (+97 %) y el desenfoque (+49 %) encarecen la exportación a 1080p (ver RENDIMIENTO.md); a 4K no se midió.
+- Los plugins con código no están aislados como un sandbox real.

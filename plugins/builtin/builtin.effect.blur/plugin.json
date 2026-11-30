@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.blur",
+  "name": "Desenfoque",
+  "description": "Desenfoque gaussiano (sigma en píxeles del fotograma exportado).",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.blur"
+  ],
+  "dependencies": [
+    "filter.gblur"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "number",
+        "title": "Intensidad (sigma)",
+        "minimum": 0.5,
+        "maximum": 40,
+        "default": 6
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "gblur=sigma={amount}",
+    "preview_shader": "blur.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

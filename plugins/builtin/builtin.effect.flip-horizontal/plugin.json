@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.flip-horizontal",
+  "name": "Espejo horizontal",
+  "description": "Voltea la imagen de izquierda a derecha.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.flip-horizontal"
+  ],
+  "dependencies": [
+    "filter.hflip"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "hflip",
+    "preview_shader": "flip-horizontal.glsl",
+    "alpha": false,
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

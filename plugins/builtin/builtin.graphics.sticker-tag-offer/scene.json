@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "name": "Sticker: sello de Oferta",
+  "nodes": [
+    {
+      "id": "offer-ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "width": 0.26,
+      "height": 0.26,
+      "fill": {
+        "$param": "badge_color"
+      },
+      "stroke": {
+        "color": {
+          "$param": "text_color"
+        },
+        "width": 0.008
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.15
+          },
+          {
+            "t": {
+              "$sec": 0.4
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.18
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "offer-head",
+      "type": "text",
+      "text": {
+        "$param": "headline"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.036,
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          -0.042
+        ]
+      },
+      "align": "center",
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "offer-discount",
+      "type": "text",
+      "text": {
+        "$param": "discount"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.068,
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          0.025
+        ]
+      },
+      "align": "center",
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0.1
+            },
+            "v": 0.4
+          },
+          {
+            "t": {
+              "$sec": 0.45
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

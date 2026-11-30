@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-bounce",
+  "name": "Texto: rebote elástico",
+  "description": "Titular de impacto con entrada de rebote elástico, giro inicial y salida rápida.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-bounce"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 70,
+        "default": "¡IMPACTO TOTAL!"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#fde047"
+      },
+      "stroke_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del contorno",
+        "default": "#0f172a"
+      },
+      "size": {
+        "type": "number",
+        "title": "Tamaño",
+        "minimum": 0.05,
+        "maximum": 0.24,
+        "default": 0.11
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.15,
+        "maximum": 0.85,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

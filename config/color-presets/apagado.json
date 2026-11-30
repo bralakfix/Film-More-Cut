@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "apagado",
+  "name": "Apagado",
+  "description": "Colores suaves y de poco contraste.",
+  "color": {
+    "contrast": -12,
+    "saturation": -30,
+    "shadows": 12,
+    "highlights": -10
+  }
+}

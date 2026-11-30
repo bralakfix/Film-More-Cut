@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.badge",
+  "name": "Insignia animada",
+  "description": "Etiqueta circular con anillo exterior, entrada con rebote, pulso y salida suave.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.badge"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto",
+        "maxLength": 24,
+        "default": "NUEVO"
+      },
+      "fill": {
+        "type": "string",
+        "format": "color",
+        "title": "Fondo",
+        "default": "#ff3b30"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#ffffff"
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición horizontal",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.82
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.18
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

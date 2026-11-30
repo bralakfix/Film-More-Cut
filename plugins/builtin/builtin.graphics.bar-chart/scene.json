@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "name": "Gráfico de barras",
+  "nodes": [
+    {
+      "id": "bar1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.3,
+      "y": 0.72,
+      "ay": 1,
+      "width": 0.14,
+      "height": 0,
+      "radius": 0.008,
+      "fill": {
+        "$param": "color"
+      },
+      "keys": {
+        "height": [
+          {
+            "t": {
+              "$sec": 0.0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.9
+            },
+            "v": {
+              "$mul": [
+                {
+                  "$param": "value1"
+                },
+                0.0042
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "value1",
+      "type": "text",
+      "text": "{value}",
+      "decimals": 0,
+      "value": {
+        "$param": "value1"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.04,
+      "x": 0.3,
+      "y": 0.708,
+      "ay": 1,
+      "keys": {
+        "value": [
+          {
+            "t": {
+              "$sec": 0.0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.9
+            },
+            "v": {
+              "$param": "value1"
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "y": [
+          {
+            "t": {
+              "$sec": 0.0
+            },
+            "v": 0.708
+          },
+          {
+            "t": {
+              "$sec": 0.9
+            },
+            "v": {
+              "$add": [
+                0.708,
+                {
+                  "$mul": [
+                    {
+                      "$param": "value1"
+                    },
+                    -0.0042
+                  ]
+                }
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "label1",
+      "type": "text",
+      "text": {
+        "$param": "label1"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Regular",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.034,
+      "x": 0.3,
+      "y": 0.76,
+      "max_width_frac": 0.18,
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.5,
+      "y": 0.72,
+      "ay": 1,
+      "width": 0.14,
+      "height": 0,
+      "radius": 0.008,
+      "fill": {
+        "$param": "color"
+      },
+      "keys": {
+        "height": [
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 1.05
+            },
+            "v": {
+              "$mul": [
+                {
+                  "$param": "value2"
+                },
+                0.0042
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "value2",
+      "type": "text",
+      "text": "{value}",
+      "decimals": 0,
+      "value": {
+        "$param": "value2"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.04,
+      "x": 0.5,
+      "y": 0.708,
+      "ay": 1,
+      "keys": {
+        "value": [
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 1.05
+            },
+            "v": {
+              "$param": "value2"
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "y": [
+          {
+            "t": {
+              "$sec": 0.15
+            },
+            "v": 0.708
+          },
+          {
+            "t": {
+              "$sec": 1.05
+            },
+            "v": {
+              "$add": [
+                0.708,
+                {
+                  "$mul": [
+                    {
+                      "$param": "value2"
+                    },
+                    -0.0042
+                  ]
+                }
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "text": {
+        "$param": "label2"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Regular",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.034,
+      "x": 0.5,
+      "y": 0.76,
+      "max_width_frac": 0.18,
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0.7,
+      "y": 0.72,
+      "ay": 1,
+      "width": 0.14,
+      "height": 0,
+      "radius": 0.008,
+      "fill": {
+        "$param": "color"
+      },
+      "keys": {
+        "height": [
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 1.2
+            },
+            "v": {
+              "$mul": [
+                {
+                  "$param": "value3"
+                },
+                0.0042
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "value3",
+      "type": "text",
+      "text": "{value}",
+      "decimals": 0,
+      "value": {
+        "$param": "value3"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.04,
+      "x": 0.7,
+      "y": 0.708,
+      "ay": 1,
+      "keys": {
+        "value": [
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 1.2
+            },
+            "v": {
+              "$param": "value3"
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "y": [
+          {
+            "t": {
+              "$sec": 0.3
+            },
+            "v": 0.708
+          },
+          {
+            "t": {
+              "$sec": 1.2
+            },
+            "v": {
+              "$add": [
+                0.708,
+                {
+                  "$mul": [
+                    {
+                      "$param": "value3"
+                    },
+                    -0.0042
+                  ]
+                }
+              ]
+            },
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "label3",
+      "type": "text",
+      "text": {
+        "$param": "label3"
+      },
+      "font": {
+        "$param": "font"
+      },
+      "style": "Regular",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.034,
+      "x": 0.7,
+      "y": 0.76,
+      "max_width_frac": 0.18,
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

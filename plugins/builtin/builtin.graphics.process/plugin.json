@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.process",
+  "name": "Diagrama de proceso",
+  "description": "Tres pasos conectados por flechas que aparecen en secuencia.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.process"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "step1": {
+        "type": "string",
+        "format": "text",
+        "title": "Paso 1",
+        "maxLength": 30,
+        "default": "Paso uno"
+      },
+      "step2": {
+        "type": "string",
+        "format": "text",
+        "title": "Paso 2",
+        "maxLength": 30,
+        "default": "Paso dos"
+      },
+      "step3": {
+        "type": "string",
+        "format": "text",
+        "title": "Paso 3",
+        "maxLength": 30,
+        "default": "Paso tres"
+      },
+      "font": {
+        "type": "string",
+        "enum": [
+          "Montserrat",
+          "Poppins",
+          "Lato",
+          "Open Sans",
+          "Roboto",
+          "Anton",
+          "Bebas Neue",
+          "Bangers"
+        ],
+        "title": "Fuente",
+        "default": "Montserrat"
+      },
+      "panel": {
+        "type": "string",
+        "format": "color",
+        "title": "Fondo de los pasos",
+        "default": "#101827"
+      },
+      "accent": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de las flechas",
+        "default": "#1a73e8"
+      },
+      "text_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Texto",
+        "default": "#ffffff"
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "default": 0.5
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

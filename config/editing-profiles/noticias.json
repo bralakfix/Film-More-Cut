@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "noticias",
+  "name": "Noticias o resumen",
+  "description": "Pieza informativa corta: ritmo vivo, rótulos con nombres y cifras, formato cuadrado para redes.",
+  "version": "1.0.0",
+  "tone": "Informativo y ágil. Datos primero.",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "balanced",
+    "min_pause_s": 0.7,
+    "keep_pause_s": 0.25
+  },
+  "captions": {
+    "preset": "caja-oscura"
+  },
+  "audio": {
+    "loudness_lufs": -16,
+    "duck_db": -16,
+    "denoise_db": 8
+  },
+  "export": {
+    "profile_id": "square-1080"
+  },
+  "pacing": {
+    "image_seconds": 4,
+    "ken_burns": true,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.3
+    }
+  },
+  "graphics": {
+    "accent": "#dc2626",
+    "text_color": "#ffffff",
+    "panel": "#111111",
+    "font": "Roboto"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 2.0
+  }
+}

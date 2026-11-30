@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.sharpen",
+  "name": "Enfoque",
+  "description": "Realza los detalles (máscara de enfoque sobre la luminosidad).",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.sharpen"
+  ],
+  "dependencies": [
+    "filter.unsharp"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "number",
+        "title": "Cantidad",
+        "minimum": 0,
+        "maximum": 2,
+        "default": 0.8
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "unsharp=5:5:{amount}:5:5:0",
+    "preview_shader": "sharpen.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.text-typewriter",
+  "name": "Texto: máquina de escribir",
+  "description": "Revela líneas de texto de forma progresiva con cursor luminoso de terminal.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.text-typewriter"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "prefix": {
+        "type": "string",
+        "format": "text",
+        "title": "Etiqueta inicial",
+        "maxLength": 40,
+        "default": "> REGISTRO_01"
+      },
+      "text": {
+        "type": "string",
+        "format": "text",
+        "title": "Texto principal",
+        "maxLength": 80,
+        "default": "Secuencia iniciada"
+      },
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del texto",
+        "default": "#e2e8f0"
+      },
+      "cursor_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color del cursor",
+        "default": "#22c55e"
+      },
+      "bg_color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color de fondo",
+        "default": "#0f172a"
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0.2,
+        "maximum": 0.85,
+        "default": 0.78
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

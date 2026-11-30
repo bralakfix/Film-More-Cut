@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "name": "Rótulo",
+  "nodes": [
+    {
+      "id": "group",
+      "type": "group",
+      "x": 0.06,
+      "y": {
+        "$param": "y"
+      },
+      "keys": {
+        "x": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.02
+          },
+          {
+            "t": {
+              "$sec": 0.55
+            },
+            "v": 0.06,
+            "ease": "ease_out_cubic"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.4
+            },
+            "v": 1,
+            "ease": "ease_out"
+          },
+          {
+            "t": {
+              "$end": -0.35
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "panel",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": 0,
+          "ax": 0,
+          "width_frac": 0.36,
+          "height": 0.14,
+          "radius": 0.01,
+          "fill": {
+            "$param": "panel"
+          }
+        },
+        {
+          "id": "accent",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0,
+          "y": 0,
+          "ax": 0,
+          "width": 0.01,
+          "height": 0.14,
+          "fill": {
+            "$param": "accent"
+          }
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "text": {
+            "$param": "name"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Bold",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.042,
+          "x": 0.02,
+          "y": -0.026,
+          "ax": 0,
+          "align": "left"
+        },
+        {
+          "id": "role",
+          "type": "text",
+          "text": {
+            "$param": "role"
+          },
+          "font": {
+            "$param": "font"
+          },
+          "style": "Regular",
+          "color": {
+            "$param": "text_color"
+          },
+          "size": 0.028,
+          "x": 0.02,
+          "y": 0.032,
+          "ax": 0,
+          "align": "left",
+          "opacity": 0.85
+        }
+      ]
+    }
+  ]
+}

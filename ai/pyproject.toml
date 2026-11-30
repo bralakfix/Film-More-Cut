@@ -1,0 +1,25 @@
+[project]
+name = "vedit-ai"
+version = "0.1.0"
+description = "IA local: modelos, ASR, análisis, planificación"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "vedit-engine",
+    "faster-whisper>=1.2,<2",
+    # Runtime CUDA 12 para la GPU (≈1,2 GB). Sin ellos, la transcripción cae a la CPU.
+    "nvidia-cublas-cu12; sys_platform == 'win32' or sys_platform == 'linux'",
+    "nvidia-cudnn-cu12; sys_platform == 'win32' or sys_platform == 'linux'",
+    "opencv-contrib-python-headless>=4.10,<5",
+    "sherpa-onnx>=1.13.8",
+    "sherpa-onnx-core==1.13.8",
+]
+
+[tool.uv.sources]
+vedit-engine = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vedit_ai"]

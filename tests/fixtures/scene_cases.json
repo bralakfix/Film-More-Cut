@@ -1,0 +1,18 @@
+{
+  "comment": "Valores calculados a mano de las curvas de keyframes de las escenas. Los comprueban engine/graphics/anim.py y app/ui/src/render/scene/anim.ts.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "lineal a la mitad", "points": [{ "t": 0, "v": 0 }, { "t": 100, "v": 10 }], "t": 50, "expected": 5 },
+    { "name": "antes del primer punto", "points": [{ "t": 10, "v": 3 }, { "t": 20, "v": 5 }], "t": 0, "expected": 3 },
+    { "name": "después del último punto", "points": [{ "t": 10, "v": 3 }, { "t": 20, "v": 5 }], "t": 99, "expected": 5 },
+    { "name": "ease_in", "points": [{ "t": 0, "v": 0, "ease": "ease_in" }, { "t": 100, "v": 8 }], "t": 50, "expected": 2 },
+    { "name": "ease_out", "points": [{ "t": 0, "v": 0, "ease": "ease_out" }, { "t": 100, "v": 8 }], "t": 50, "expected": 6 },
+    { "name": "ease_in_out", "points": [{ "t": 0, "v": 0, "ease": "ease_in_out" }, { "t": 100, "v": 8 }], "t": 50, "expected": 4 },
+    { "name": "ease_in_cubic", "points": [{ "t": 0, "v": 0, "ease": "ease_in_cubic" }, { "t": 100, "v": 8 }], "t": 50, "expected": 1 },
+    { "name": "ease_out_cubic", "points": [{ "t": 0, "v": 0, "ease": "ease_out_cubic" }, { "t": 100, "v": 8 }], "t": 50, "expected": 7 },
+    { "name": "ease_out_back (rebasa el valor final)", "points": [{ "t": 0, "v": 0, "ease": "ease_out_back" }, { "t": 100, "v": 8 }], "t": 50, "expected": 8.70158 },
+    { "name": "escalón (hold)", "points": [{ "t": 0, "v": 1, "ease": "hold" }, { "t": 100, "v": 5 }], "t": 99, "expected": 1 },
+    { "name": "tres puntos", "points": [{ "t": 0, "v": 0 }, { "t": 100, "v": 10 }, { "t": 200, "v": 0 }], "t": 150, "expected": 5 },
+    { "name": "un solo punto", "points": [{ "t": 40, "v": 7 }], "t": 0, "expected": 7 }
+  ]
+}

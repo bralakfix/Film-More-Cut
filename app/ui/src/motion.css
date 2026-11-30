@@ -1,0 +1,223 @@
+:root {
+  --motion-fast: 110ms;
+  --motion-med: 160ms;
+  --motion-slow: 190ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes motion-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-clip-select {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Paneles y bibliotecas */
+.side-panel,
+.zone-body > .library {
+  animation: motion-panel-in var(--motion-med) var(--motion-ease) backwards;
+}
+
+/* Menús y emergentes */
+.ctx-menu,
+.comment-pop,
+.attach-pop {
+  transform-origin: top left;
+  animation: motion-menu-in var(--motion-med) var(--motion-ease) backwards;
+}
+
+/* Ventanas modales y dock de tareas */
+.modal-backdrop {
+  animation: motion-fade-in 150ms var(--motion-ease) backwards;
+}
+
+.modal {
+  animation: motion-modal-in 180ms var(--motion-ease) backwards;
+}
+
+.jobs-dock,
+.jobs-dock-pill {
+  animation: motion-dock-in 180ms var(--motion-ease) backwards;
+}
+
+/* Botones, pestañas y controles interactivos. Con :where() la regla no tiene especificidad: cualquier transición que ya
+   declare styles.css para una clase (p. ej. .quick-tool o .hero-new, que también son botones) sigue mandando. */
+:where(button:not(:disabled),
+.icon-btn:not(:disabled),
+.tl-tool:not(:disabled),
+.zone-tabs [role='tab'],
+.menubar > button,
+.nav-btn,
+.cat-chip,
+.aspect-chip,
+.lib-tab,
+.ctx-item) {
+  transition: transform var(--motion-fast) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+button:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.tl-tool:active:not(:disabled),
+.zone-tabs [role='tab']:active:not(:disabled),
+.menubar > button:active:not(:disabled),
+.nav-btn:active:not(:disabled),
+.cat-chip:active:not(:disabled),
+.aspect-chip:active:not(:disabled),
+.lib-tab:active:not(:disabled),
+.ctx-item:active:not([aria-disabled='true']) {
+  transform: scale(0.97);
+}
+
+/* Tarjetas y filas. Las del inicio y las herramientas (.pj-main, .tool-main, .quick-tool) ya tienen transición y
+   elevación propias en styles.css: no se repiten aquí para no pisarlas (revisión del 2026-11-30). */
+:where(.card,
+.media-row,
+.template-grid .template,
+.profile-card,
+.rule,
+.track-card,
+.version-card,
+.hl-moment,
+.note-row,
+.cue,
+.layout-item) {
+  transition: transform var(--motion-fast) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease);
+}
+
+.media-row:hover,
+.template-grid .template:hover:not(:disabled),
+.profile-card:hover,
+.rule:hover,
+.track-card:hover,
+.version-card:hover,
+.hl-moment:hover,
+.note-row:hover,
+.cue:hover,
+.layout-item:hover {
+  transform: translateY(-1px);
+}
+
+/* Selección de clips y subtítulos en la línea de tiempo */
+.clip,
+.cue-block,
+.comment-bubble {
+  transition: transform var(--motion-fast) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease);
+}
+
+.clip.selected,
+.cue-block.selected {
+  animation: motion-clip-select 140ms var(--motion-ease);
+}
+
+/* Desactivación completa por preferencia del sistema o ajuste manual */
+@media (prefers-reduced-motion: reduce) {
+  .side-panel,
+  .zone-body > .library,
+  .ctx-menu,
+  .comment-pop,
+  .attach-pop,
+  .modal-backdrop,
+  .modal,
+  .jobs-dock,
+  .jobs-dock-pill,
+  button:not(:disabled),
+  .icon-btn:not(:disabled),
+  .tl-tool:not(:disabled),
+  .zone-tabs [role='tab'],
+  .menubar > button,
+  .nav-btn,
+  .cat-chip,
+  .aspect-chip,
+  .lib-tab,
+  .ctx-item,
+  .card,
+  .pj-main,
+  .tool-main,
+  .quick-tool,
+  .media-row,
+  .template-grid .template,
+  .profile-card,
+  .rule,
+  .track-card,
+  .version-card,
+  .hl-moment,
+  .note-row,
+  .cue,
+  .layout-item,
+  .clip,
+  .cue-block,
+  .comment-bubble,
+  .clip.selected,
+  .cue-block.selected {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body.no-motion,
+body.no-motion *,
+body.no-motion *::before,
+body.no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}

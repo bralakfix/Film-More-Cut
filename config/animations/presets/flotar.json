@@ -1,0 +1,30 @@
+{
+  "id": "flotar",
+  "name": "Flotar",
+  "description": "Oscilación vertical suave y continua arriba y abajo.",
+  "kind": "loop",
+  "default_duration": 1.6,
+  "tracks": {
+    "y": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.25,
+        "v": -0.04,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 0.75,
+        "v": 0.04,
+        "ease": "ease_in_out"
+      },
+      {
+        "u": 1,
+        "v": 0
+      }
+    ]
+  }
+}

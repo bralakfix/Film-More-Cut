@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "celular-android",
+  "name": "Celular · natural (Android)",
+  "description": "Igual que el anterior para teléfonos Android.",
+  "color": {
+    "contrast": -6,
+    "saturation": -8,
+    "highlights": -8
+  },
+  "camera": {
+    "make": "samsung"
+  }
+}

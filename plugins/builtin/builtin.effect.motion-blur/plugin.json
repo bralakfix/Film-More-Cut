@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.motion-blur",
+  "name": "Desenfoque de movimiento",
+  "description": "Mezcla cada fotograma con los anteriores: lo que se mueve deja estela y lo quieto no cambia. Solo se ve al exportar.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.motion-blur"
+  ],
+  "dependencies": [
+    "filter.tmix"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "frames": {
+        "type": "integer",
+        "title": "Fotogramas mezclados",
+        "minimum": 2,
+        "maximum": 8,
+        "default": 3
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "tmix=frames={frames}",
+    "preview_shader": "passthrough.glsl",
+    "alpha": false,
+    "preview": "none"
+  },
+  "tests": [],
+  "permissions": []
+}

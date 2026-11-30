@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.lens-correction",
+  "name": "Corrección de lente",
+  "description": "Corrige o acentúa la distorsión radial de cámaras gran angular y de acción.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.lens-correction"
+  ],
+  "dependencies": [
+    "filter.lenscorrection"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "k1": {
+        "type": "number",
+        "title": "Distorsión cuadrática (k1)",
+        "minimum": -0.5,
+        "maximum": 0.5,
+        "default": -0.15
+      },
+      "k2": {
+        "type": "number",
+        "title": "Distorsión de borde (k2)",
+        "minimum": -0.5,
+        "maximum": 0.5,
+        "default": 0.0
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "lenscorrection=k1={k1}:k2={k2}",
+    "preview_shader": "lens-correction.glsl",
+    "alpha": false,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

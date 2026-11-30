@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.flip-vertical",
+  "name": "Espejo vertical",
+  "description": "Voltea la imagen de arriba abajo.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.flip-vertical"
+  ],
+  "dependencies": [
+    "filter.vflip"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "vflip",
+    "preview_shader": "flip-vertical.glsl",
+    "alpha": false,
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

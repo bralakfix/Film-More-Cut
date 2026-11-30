@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.grayscale",
+  "name": "Blanco y negro",
+  "description": "Quita el color conservando la luminosidad.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.grayscale"
+  ],
+  "dependencies": [
+    "filter.hue"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "hue=s=0",
+    "preview_shader": "grayscale.glsl",
+    "alpha": false,
+    "preview": "exact"
+  },
+  "tests": [],
+  "permissions": []
+}

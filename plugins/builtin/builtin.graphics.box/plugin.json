@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.box",
+  "name": "Recuadro",
+  "description": "Recuadro con esquinas redondeadas para destacar una zona de la imagen.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.box"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color",
+        "default": "#ff3b30"
+      },
+      "x": {
+        "type": "number",
+        "title": "Centro horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Centro vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "width": {
+        "type": "number",
+        "title": "Ancho (fracción del cuadro)",
+        "minimum": 0.03,
+        "maximum": 1,
+        "default": 0.3
+      },
+      "height": {
+        "type": "number",
+        "title": "Alto (fracción del cuadro)",
+        "minimum": 0.03,
+        "maximum": 1,
+        "default": 0.3
+      },
+      "thickness": {
+        "type": "number",
+        "title": "Grosor",
+        "minimum": 0.003,
+        "maximum": 0.05,
+        "default": 0.008
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

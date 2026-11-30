@@ -1,0 +1,27 @@
+{
+  "description": "Casos compartidos por las pruebas de Python y TypeScript para garantizar la misma base temporal.",
+  "flicks_per_second": 705600000,
+  "frame_rates": [
+    { "rate": "24/1", "frame_flicks": 29400000, "frame_1000": 29400000000 },
+    { "rate": "25/1", "frame_flicks": 28224000, "frame_1000": 28224000000 },
+    { "rate": "30/1", "frame_flicks": 23520000, "frame_1000": 23520000000 },
+    { "rate": "48/1", "frame_flicks": 14700000, "frame_1000": 14700000000 },
+    { "rate": "50/1", "frame_flicks": 14112000, "frame_1000": 14112000000 },
+    { "rate": "60/1", "frame_flicks": 11760000, "frame_1000": 11760000000 },
+    { "rate": "120/1", "frame_flicks": 5880000, "frame_1000": 5880000000 },
+    { "rate": "24000/1001", "frame_flicks": 29429400, "frame_1000": 29429400000 },
+    { "rate": "30000/1001", "frame_flicks": 23543520, "frame_1000": 23543520000 },
+    { "rate": "60000/1001", "frame_flicks": 11771760, "frame_1000": 11771760000 }
+  ],
+  "sample_rates": [
+    { "rate": 44100, "sample_flicks": 16000 },
+    { "rate": 48000, "sample_flicks": 14700 },
+    { "rate": 96000, "sample_flicks": 7350 }
+  ],
+  "timecodes": [
+    { "rate": "30/1", "flicks": 0, "tc": "00:00:00:00" },
+    { "rate": "30/1", "flicks": 2187360000, "tc": "00:00:03:03" },
+    { "rate": "25/1", "flicks": 2540160000000, "tc": "01:00:00:00" },
+    { "rate": "30000/1001", "flicks": 23543520, "tc": "00:00:00:01" }
+  ]
+}

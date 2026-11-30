@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "vlog",
+  "name": "Vlog personal",
+  "description": "Cámara en mano y energía variable: ritmo ágil, subtítulos que resaltan la palabra y música de fondo.",
+  "version": "1.0.0",
+  "tone": "Cercano y dinámico. Cortes rápidos, sin silencios muertos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "tight",
+    "min_pause_s": 0.6,
+    "keep_pause_s": 0.2
+  },
+  "captions": {
+    "preset": "creador-resaltado"
+  },
+  "audio": {
+    "loudness_lufs": -14,
+    "duck_db": -14,
+    "denoise_db": 12
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 3,
+    "ken_burns": true,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.3
+    }
+  },
+  "graphics": {
+    "accent": "#f97316",
+    "text_color": "#ffffff",
+    "panel": "#1f2937",
+    "font": "Poppins"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 2.0
+  }
+}

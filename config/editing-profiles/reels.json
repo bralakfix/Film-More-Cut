@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "reels",
+  "name": "Reels, Shorts y TikTok (vertical)",
+  "description": "Video corto vertical: ritmo muy rápido, subtítulos grandes palabra por palabra y sonoridad alta para móvil.",
+  "version": "1.0.0",
+  "tone": "Directo y rápido. El gancho en los primeros segundos; nada de relleno.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "analysis": {
+    "preset": "tight",
+    "min_pause_s": 0.4,
+    "keep_pause_s": 0.15
+  },
+  "captions": {
+    "preset": "palabra-por-palabra"
+  },
+  "audio": {
+    "loudness_lufs": -14,
+    "duck_db": -14,
+    "denoise_db": 12
+  },
+  "export": {
+    "profile_id": "vertical-1080x1920"
+  },
+  "pacing": {
+    "image_seconds": 2.5,
+    "ken_burns": true,
+    "transition": null
+  },
+  "graphics": {
+    "accent": "#ec4899",
+    "text_color": "#ffffff",
+    "panel": "#111827",
+    "font": "Anton"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 1.5
+  }
+}

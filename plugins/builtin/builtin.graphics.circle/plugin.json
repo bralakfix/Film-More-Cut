@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "builtin.graphics.circle",
+  "name": "Círculo de resalte",
+  "description": "Círculo que aparece con un pequeño rebote alrededor de algo.",
+  "version": "1.0.0",
+  "type": "graphics_template",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "graphics.circle"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "type": "string",
+        "format": "color",
+        "title": "Color",
+        "default": "#ffd60a"
+      },
+      "x": {
+        "type": "number",
+        "title": "Posición horizontal",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "y": {
+        "type": "number",
+        "title": "Posición vertical",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "size": {
+        "type": "number",
+        "title": "Diámetro",
+        "minimum": 0.04,
+        "maximum": 1.2,
+        "default": 0.25
+      },
+      "thickness": {
+        "type": "number",
+        "title": "Grosor",
+        "minimum": 0.003,
+        "maximum": 0.05,
+        "default": 0.012
+      }
+    }
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "scene"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "scene": "scene.json"
+  },
+  "tests": [],
+  "permissions": []
+}

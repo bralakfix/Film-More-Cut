@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "luz-baja",
+  "name": "Luz baja",
+  "description": "Sube la exposición y recupera detalle en interiores oscuros.",
+  "color": {
+    "exposure": 0.7,
+    "shadows": 30,
+    "contrast": 8,
+    "saturation": 8
+  }
+}

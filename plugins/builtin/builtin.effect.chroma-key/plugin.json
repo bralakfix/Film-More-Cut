@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "builtin.effect.chroma-key",
+  "name": "Pantalla verde",
+  "description": "Hace transparente un color (pantalla verde o azul) para ver las capas de abajo.",
+  "version": "1.0.0",
+  "type": "effect",
+  "core_api": {
+    "min": "1.0",
+    "max_exclusive": "2.0"
+  },
+  "capabilities": [
+    "effect.chroma-key"
+  ],
+  "dependencies": [
+    "filter.chromakey"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "format": "color",
+        "title": "Color a quitar",
+        "default": "#00ff00"
+      },
+      "similarity": {
+        "type": "number",
+        "title": "Parecido",
+        "minimum": 0.01,
+        "maximum": 0.5,
+        "default": 0.15
+      },
+      "blend": {
+        "type": "number",
+        "title": "Suavizado del borde",
+        "minimum": 0,
+        "maximum": 0.5,
+        "default": 0.08
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "video"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "video"
+    }
+  ],
+  "entry": {
+    "kind": "declarative",
+    "ffmpeg_filter": "chromakey=color={key}:similarity={similarity}:blend={blend},format=yuva420p",
+    "preview_shader": "chroma-key.glsl",
+    "alpha": true,
+    "preview": "approximate"
+  },
+  "tests": [],
+  "permissions": []
+}

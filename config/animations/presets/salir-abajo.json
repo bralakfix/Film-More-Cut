@@ -1,0 +1,20 @@
+{
+  "id": "salir-abajo",
+  "name": "Salir hacia abajo",
+  "description": "El clip baja hasta desaparecer por el borde inferior.",
+  "kind": "out",
+  "default_duration": 0.5,
+  "tracks": {
+    "y": [
+      {
+        "u": 0,
+        "v": 0,
+        "ease": "ease_in_cubic"
+      },
+      {
+        "u": 1,
+        "v": 1.0
+      }
+    ]
+  }
+}

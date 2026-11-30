@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "entrevista",
+  "name": "Entrevista / podcast en video",
+  "description": "Conversación de una o dos personas: respeta los silencios con intención, subtítulos discretos y sonoridad de voz.",
+  "version": "1.0.0",
+  "tone": "Natural y pausado. Se conservan las pausas que dan énfasis; se quitan vacilaciones evidentes.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "analysis": {
+    "preset": "conservative",
+    "min_pause_s": 1.2,
+    "keep_pause_s": 0.4
+  },
+  "captions": {
+    "preset": "clasico"
+  },
+  "audio": {
+    "loudness_lufs": -16,
+    "duck_db": -16,
+    "denoise_db": 10
+  },
+  "export": {
+    "profile_id": "youtube-1080p"
+  },
+  "pacing": {
+    "image_seconds": 5,
+    "ken_burns": false,
+    "transition": {
+      "plugin": "builtin.transition.crossfade",
+      "seconds": 0.4
+    }
+  },
+  "graphics": {
+    "accent": "#1a73e8",
+    "text_color": "#ffffff",
+    "panel": "#101827",
+    "font": "Montserrat"
+  },
+  "feedback": {
+    "confirm_destructive_over_s": 3.0
+  }
+}

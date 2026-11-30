@@ -1,0 +1,114 @@
+﻿[
+  {
+    "file": "Anton-Regular.ttf",
+    "family": "Anton",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "copyright": "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)"
+  },
+  {
+    "file": "Bangers-Regular.ttf",
+    "family": "Bangers",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824",
+    "copyright": "Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)"
+  },
+  {
+    "file": "Bebas-Neue-Regular.ttf",
+    "family": "Bebas Neue",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+    "copyright": "Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)"
+  },
+  {
+    "file": "Lato-Bold.ttf",
+    "family": "Lato",
+    "style": "Bold",
+    "license": "OFL-1.1",
+    "sha256": "8a0aace75d33794eece4b28187bfc1df0bbd2888b5d8a56e01788c8d65d16be1",
+    "copyright": "Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name \"Lato\". Licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL)."
+  },
+  {
+    "file": "Lato-Regular.ttf",
+    "family": "Lato",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251",
+    "copyright": "Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name \"Lato\". Licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL)."
+  },
+  {
+    "file": "LuckiestGuy-Regular.ttf",
+    "family": "Luckiest Guy",
+    "style": "Regular",
+    "license": "Apache-2.0",
+    "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "copyright": "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence. http://www.apache.org/licenses/LICENSE-2.0.html"
+  },
+  {
+    "file": "Montserrat-Bold.ttf",
+    "family": "Montserrat",
+    "style": "Bold",
+    "license": "OFL-1.1",
+    "sha256": "bc6e854971cea46b463be6f9eef4d9cd52f51cfc1fc0dd90c9d3e6483dc0ec61",
+    "copyright": "Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)"
+  },
+  {
+    "file": "Montserrat-Italic.ttf",
+    "family": "Montserrat",
+    "style": "Italic",
+    "license": "OFL-1.1",
+    "sha256": "b8fa0ea7f433669d94d27e66ea81cc627deb71861ed9d20f53d7afa1f33ba86a",
+    "copyright": "Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)"
+  },
+  {
+    "file": "Montserrat-Regular.ttf",
+    "family": "Montserrat",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "3e8abe50c44c82e2242e97d1ec8c0d385c4890cdc50447bcdb8605c81a38cfb2",
+    "copyright": "Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)"
+  },
+  {
+    "file": "OpenSans-Bold.ttf",
+    "family": "Open Sans",
+    "style": "Bold",
+    "license": "OFL-1.1",
+    "sha256": "27da758f4dcac9a65abe914c13b463b42982b9909bc65713424099f4810bd1e6",
+    "copyright": "Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)"
+  },
+  {
+    "file": "OpenSans-Regular.ttf",
+    "family": "Open Sans",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "c53aceea2dcf5b4098099c0c4d0a061d17e178a049317b42a422b1a9f7f8eb59",
+    "copyright": "Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)"
+  },
+  {
+    "file": "Poppins-Regular.ttf",
+    "family": "Poppins",
+    "style": "Regular",
+    "license": "OFL-1.1",
+    "sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)"
+  },
+  {
+    "file": "Roboto-Bold.ttf",
+    "family": "Roboto",
+    "style": "Bold",
+    "license": "Apache-2.0",
+    "sha256": "7d0b991ee3e0be7af01ad7ea8cd2beea6c00a25e679a0226b6737f079aafff86",
+    "copyright": "Copyright 2011 Google Inc. All Rights Reserved."
+  },
+  {
+    "file": "Roboto-Regular.ttf",
+    "family": "Roboto",
+    "style": "Regular",
+    "license": "Apache-2.0",
+    "sha256": "79e851404657dac2106b3d22ad256d47824a9a5765458edb72c9102a45816d95",
+    "copyright": "Copyright 2011 Google Inc. All Rights Reserved."
+  }
+]

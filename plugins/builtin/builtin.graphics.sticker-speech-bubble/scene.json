@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "name": "Sticker: bocadillo de diálogo",
+  "nodes": [
+    {
+      "id": "bubble-tail",
+      "type": "shape",
+      "shape": "line",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$add": [
+          {
+            "$param": "y"
+          },
+          0.075
+        ]
+      },
+      "dx": -0.04,
+      "dy": 0.055,
+      "stroke": {
+        "color": {
+          "$param": "fill_color"
+        },
+        "width": 0.022
+      },
+      "keys": {
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.2
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bubble-box",
+      "type": "shape",
+      "shape": "rect",
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "width_frac": 0.48,
+      "height": 0.15,
+      "radius": 0.05,
+      "fill": {
+        "$param": "fill_color"
+      },
+      "stroke": {
+        "color": {
+          "$param": "border_color"
+        },
+        "width": 0.006
+      },
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.3
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.18
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bubble-text",
+      "type": "text",
+      "text": {
+        "$param": "text"
+      },
+      "font": "Montserrat",
+      "style": "Bold",
+      "color": {
+        "$param": "text_color"
+      },
+      "size": 0.052,
+      "x": {
+        "$param": "x"
+      },
+      "y": {
+        "$param": "y"
+      },
+      "align": "center",
+      "max_width_frac": 0.42,
+      "keys": {
+        "scale": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0.3
+          },
+          {
+            "t": {
+              "$sec": 0.35
+            },
+            "v": 1.0,
+            "ease": "ease_out_back"
+          }
+        ],
+        "opacity": [
+          {
+            "t": {
+              "$sec": 0
+            },
+            "v": 0
+          },
+          {
+            "t": {
+              "$sec": 0.22
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": -0.25
+            },
+            "v": 1
+          },
+          {
+            "t": {
+              "$end": 0
+            },
+            "v": 0
+          }
+        ]
+      }
+    }
+  ]
+}

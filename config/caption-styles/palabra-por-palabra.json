@@ -1,0 +1,21 @@
+﻿{
+    "id":  "palabra-por-palabra",
+    "builtin":  true,
+    "description":  "Una palabra cada vez, grande y en el centro, con rebote. Ideal para video vertical.",
+    "preset":  "palabra-por-palabra",
+    "name":  "Palabra por palabra",
+    "font":  "Anton",
+    "bold":  false,
+    "uppercase":  true,
+    "size":  11,
+    "color":  "#FFFFFF",
+    "highlight_color":  "#FFD400",
+    "outline":  0.1,
+    "shadow":  0.03,
+    "mode":  "word",
+    "position":  "middle",
+    "margin_v":  0,
+    "max_chars":  20,
+    "max_lines":  1,
+    "animation_in":  "pop"
+}
