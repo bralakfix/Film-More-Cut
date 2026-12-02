@@ -8,7 +8,7 @@
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.15.1 | MIT |
 | attrs | 26.1.0 | MIT |
-| av | 19.0.2 | BSD-3-Clause |
+| av | 19.0.2 | BSD-3-Clause; lleva FFmpeg 9.0.2 (LGPL-3.0+) con x264 y x265 (GPL-2.0+) en av.libs |
 | certifi | 2026.10.19 | MPL-2.0 |
 | click | 8.5.0 | BSD-3-Clause |
 | colorama | 0.4.6 | BSD |
@@ -32,7 +32,7 @@
 | mdurl | 0.1.2 | MIT |
 | numpy | 2.5.4 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
 | onnxruntime | 1.31.0 | MIT |
-| opencv-contrib-python-headless | 4.14.0.94 | Apache-2.0 |
+| opencv-contrib-python-headless | 4.14.0.94 | Apache-2.0; lleva FFmpeg (LGPL-2.1) en cv2 |
 | opentelemetry-api | 1.45.1 | Apache-2.0 |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause |
 | protobuf | 7.36.2 | 3-Clause BSD License |

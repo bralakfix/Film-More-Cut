@@ -83,7 +83,7 @@ Descarga `Film-More-Cut-0.19.1-instalador.exe` desde la sección **Releases** de
 
 Requisitos: Windows 10 u 11 de 64 bits, PowerShell y unos 10 GB libres en el disco donde esté la carpeta. Todo se instala dentro de ella (`tools\`, `.venv\`, `node_modules\`, `cache\`).
 
-1. **FFmpeg no está en el repositorio.** El editor usa una compilación propia que no se publica aquí, y `fetch-tools.ps1` se detiene si no encuentra FFmpeg. Antes de seguir, pon un FFmpeg 8.x para Windows de 64 bits (por ejemplo, la compilación GPL de [BtbN](https://github.com/BtbN/FFmpeg-Builds/releases)) de modo que queden `tools\ffmpeg\bin\ffmpeg.exe` y `tools\ffmpeg\bin\ffprobe.exe`. Así el script solo lo comprueba y sigue.
+1. **Los binarios de FFmpeg no están en el repositorio.** El editor usa una compilación propia: su receta está en [`ffmpeg-compilacion/`](ffmpeg-compilacion/README.md) y su fuente completa, en la Release. Además, `fetch-tools.ps1` se detiene si no encuentra FFmpeg. Antes de seguir, pon un FFmpeg 8.x para Windows de 64 bits (por ejemplo, la compilación GPL de [BtbN](https://github.com/BtbN/FFmpeg-Builds/releases)) de modo que queden `tools\ffmpeg\bin\ffmpeg.exe` y `tools\ffmpeg\bin\ffprobe.exe`. Así el script solo lo comprueba y sigue.
 2. Después:
 
 ```powershell
@@ -118,7 +118,7 @@ Todo se procesa en tu equipo. El programa solo usa la red para descargar los mod
 ## Licencia y software de terceros
 
 - El código de este repositorio se publica con la licencia **GNU GPL v3** ([LICENSE](LICENSE)), **sin garantía alguna** (GPL v3 §15–§16).
-- **FFmpeg no está en este repositorio.** El instalador lleva una compilación propia de FFmpeg con licencia GPL v3, su texto de licencia, la GCC Runtime Library Exception v3.1, los avisos de sus bibliotecas y la Fuente Correspondiente completa publicada en la misma Release de GitHub (GPL v3 §6 d).
+- **Los binarios de FFmpeg no están en este repositorio.** El instalador lleva una compilación propia de FFmpeg con licencia GPL v3, junto con su texto de licencia, la GCC Runtime Library Exception v3.1 y los avisos de sus bibliotecas. Su Fuente Correspondiente completa se publica en la misma Release de GitHub (GPL v3 §6 d). Los scripts y la configuración con que se compiló están en [`ffmpeg-compilacion/`](ffmpeg-compilacion/README.md). Las demás copias de FFmpeg que llegan con las dependencias (PyAV, OpenCV y Electron) se detallan en [docs/LICENCIAS.md](docs/LICENCIAS.md#otras-copias-de-ffmpeg-en-el-instalador).
 - Los modelos de IA (Whisper, Qwen3, CAM++, DeepFilterNet, YuNet…) tienen licencias propias. El programa las muestra antes de descargarlos.
 - El inventario completo está en [docs/LICENCIAS.md](docs/LICENCIAS.md) y [docs/licencias-inventario.md](docs/licencias-inventario.md), y los textos completos de las fuentes tipográficas en [assets/fonts/](assets/fonts).
 - **No afiliación:** Film-More-Cut es un proyecto independiente y no está afiliado, patrocinado ni respaldado por ninguna marca o editor comercial de terceros.

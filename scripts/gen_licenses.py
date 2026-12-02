@@ -17,6 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DEV_ONLY = {"pytest", "pluggy", "iniconfig", "hypothesis", "sortedcontainers", "import-linter", "grimp", "ruff"}
 OWN = {"vedit-ai", "vedit-engine", "vedit-backend", "claude-edicion"}
 
+# Binarios de terceros que el paquete trae dentro y que sus metadatos no declaran (ver docs/LICENCIAS.md).
+BUNDLED = {
+    "av": "FFmpeg 9.0.2 (LGPL-3.0+) con x264 y x265 (GPL-2.0+) en av.libs",
+    "opencv-contrib-python-headless": "FFmpeg (LGPL-2.1) en cv2",
+}
+
 CLASSIFIER = re.compile(r"^License :: (?:OSI Approved :: )?(.+)$")
 SHORT = {
     "MIT License": "MIT", "Apache Software License": "Apache-2.0", "BSD License": "BSD", "Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
@@ -45,7 +51,8 @@ def python_packages() -> list[tuple[str, str, str]]:
         norm = name.lower().replace("_", "-") if name else ""
         if not norm or norm in DEV_ONLY | OWN or norm == "nvidia" or norm.startswith("nvidia-"):
             continue
-        rows.append((name, dist.version, license_of(dist)))
+        lic = license_of(dist)
+        rows.append((name, dist.version, f"{lic}; lleva {BUNDLED[norm]}" if norm in BUNDLED else lic))
     return sorted(set(rows), key=lambda r: r[0].lower())
 
 

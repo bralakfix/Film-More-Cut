@@ -1,0 +1,1 @@
+sha256:a06ca13f2c27898105f763195b2a8246e5db84ee61fcdd46caf4138ea81c7c7f [ghcr.io/btbn/ffmpeg-builds/win64-editoria-8.1@sha256:a06ca13f2c27898105f763195b2a8246e5db84ee61fcdd46caf4138ea81c7c7f]

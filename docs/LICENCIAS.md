@@ -13,7 +13,7 @@ Revisión de las licencias de todo lo que lleva el editor y su instalador (Fase 
 | **Electron / Chromium** | MIT (Electron) y licencias de Chromium (BSD y otras) | Los avisos van en `LICENSES.chromium.html` junto al ejecutable. |
 | **Python 3.12** | PSF | Redistribuible; incluido sin cambios (sin pruebas ni Tk). |
 | **Paquetes de Python** (FastAPI, Starlette, NumPy, faster-whisper, CTranslate2, onnxruntime, PyAV…) | MIT, BSD, Apache-2.0, MPL-2.0 (`certifi`, `tqdm`), PSF | Permisivas, salvo la nota de MPL (a nivel de archivo, sin cambios nuestros). Ver el inventario. |
-| **PyAV** (`av`, con sus bibliotecas `av.libs`) | BSD-3-Clause; las bibliotecas de FFmpeg que lleva son **LGPL** | Dinámicas y sin modificar. |
+| **PyAV** (`av` 19.0.2, con sus bibliotecas `av.libs`) | BSD-3-Clause el paquete. Lleva **otro FFmpeg (9.0.2)**, que se declara LGPL v3+, junto con **x264 y x265 (GPL-2.0+)** y otras bibliotecas | Dinámicas y sin modificar. **Faltan su fuente y sus textos de licencia:** ver [Otras copias de FFmpeg en el instalador](#otras-copias-de-ffmpeg-en-el-instalador). |
 | **OpenCV contrib (headless)** (seguimiento de movimiento) | Apache-2.0; su `opencv_videoio_ffmpeg` lleva FFmpeg **LGPL** | Dinámico y sin modificar; la licencia completa va en `cv2\LICENSE-3RD-PARTY.txt`. Pesa 124 MB instalado. No se usa ningún modelo ni algoritmo patentado (CSRT y KCF). |
 | **sherpa-onnx** y **sherpa-onnx-core** (diarización) | Apache-2.0 | Motor de inferencia ONNX para la separación de hablantes: 2,2 + 16,9 MB (lleva su propio onnxruntime). |
 | **JASSUB** (vista previa de subtítulos en la interfaz, libass compilado a WebAssembly) | LGPL-2.1+ (y las de sus bibliotecas: FreeType, HarfBuzz, FriBidi… ) | Va como archivos aparte dentro de la interfaz, sin modificar. |
@@ -87,7 +87,69 @@ Repositorio y commit exactos de cada una: ETAPA4 §18.2. La licencia es la regis
 - **Avisos y nota de la fuente:** junto a los binarios, en `tools\ffmpeg\`, el instalador lleva:
   - `THIRD-PARTY-NOTICES.txt`: 3,95 MB y 728 textos de licencia de FFmpeg y sus 36 bibliotecas, incluidos los *crates* de Rust de librsvg, más la **GCC Runtime Library Exception v3.1** (sección 38) para `libgcc`, `libstdc++` y `libgomp`. Se extrajeron de las fuentes archivadas con `generar_avisos.py`.
   - `SOURCE.txt`: qué forma la fuente correspondiente y el enlace directo de descarga en GitHub Releases (`https://github.com/bralakfix/Film-More-Cut/releases/tag/v0.19.1`, archivo `ffmpeg-n8.1.3-34-win64-editoria-8.1-fuente-completa.tar`).
+- **Receta de compilación en el repositorio:** [`ffmpeg-compilacion/`](../ffmpeg-compilacion/README.md) (unos 2 MB). Reúne los scripts de compilación tal como se usaron, la configuración (`config.log`, `config.mak`…), el `Dockerfile`, el origen exacto y los manifiestos. Los archivos son idénticos a los del `.tar` de la Release. No sustituye a ese `.tar`, que es el que lleva las fuentes de FFmpeg y de las bibliotecas y debe seguir publicado mientras se ofrezca el instalador.
 - **Evidencias:** manifiestos de los scripts (`manifiesto-btbn-2026-11-07-v4.*`), compilación y pruebas.
+
+### Otras copias de FFmpeg en el instalador
+*Revisión del 2026-12-02, sobre el instalador de la 0.19.1.* Además de `tools\ffmpeg`, el instalador lleva **otras tres copias de FFmpeg**, que vienen dentro de dependencias. Ninguna es nuestra ni está modificada.
+
+| Copia | Dónde | Licencia | Texto de licencia | Fuente ofrecida |
+|---|---|---|---|---|
+| FFmpeg propio, GPL v3 | `vedit\tools\ffmpeg\bin` | GPL v3 | ✔ `LICENSE.txt` y `THIRD-PARTY-NOTICES.txt` | ✔ Release |
+| **FFmpeg 9.0.2 de PyAV** | `vedit\runtime\site-packages\av.libs` (23 DLL, unos 65 MB) | Se declara **LGPL v3+**, pero lleva **x264 y x265 (GPL-2.0+)** (detalle abajo) | ✘ **No va.** El paquete solo trae la licencia BSD de PyAV | ✘ **No** |
+| FFmpeg de OpenCV | `vedit\runtime\site-packages\cv2\opencv_videoio_ffmpeg4140_64.dll` | LGPL 2.1 | ✔ `cv2\LICENSE-3RD-PARTY.txt` | ✘ No consta: el texto incluido no dice dónde está la fuente |
+| FFmpeg de Chromium | `ffmpeg.dll`, junto a `Film-More-Cut.exe` (Electron 44.9.2) | LGPL 2.1 | ✔ `LICENSES.chromium.html` | ✘ No consta |
+
+**El FFmpeg de PyAV, en detalle:**
+- **Por qué va en el instalador:** lo arrastra `faster-whisper`, porque `faster_whisper/audio.py` hace `import av` al cargarse. El editor le pasa a Whisper el audio ya decodificado con nuestro FFmpeg (`ai/src/vedit_ai/asr/worker.py`), así que no lo usa para decodificar. Aun así, **se distribuye**, y eso basta para que se apliquen sus licencias.
+- **Qué compilación es:**
+  - Las DLL dicen `FFmpeg version 9.0.2` y «LGPL version 3 or later», y su configuración lleva `--enable-version3 --enable-libx264 --enable-libx265`, **sin `--enable-gpl`**.
+  - El *wheel* sale de [PyAV-Org/pyav-ffmpeg](https://github.com/PyAV-Org/pyav-ffmpeg), versión `9.0.2-1`, según `scripts/ffmpeg-latest.json` de PyAV `v19.0.2`. La lista de fuentes con sus SHA-256 está en `scripts/pkg.py` de esa versión.
+  - **Comprobado:** `patches/ffmpeg.patch` de pyav-ffmpeg cambia `configure`. Pasa `libx264` y `libx265` de la lista de bibliotecas GPL a la de «version3»; por eso se compila sin `--enable-gpl` y las DLL dicen «LGPL». x264 y x265 siguen siendo GPL-2.0+.
+- **Bibliotecas que lleva:** según `pkg.py`; **las licencias son las de cada proyecto, a confirmar contra cada fuente**.
+
+  | Biblioteca | Versión | Licencia |
+  |---|---|---|
+  | FFmpeg | 9.0.2 | LGPL v3+ |
+  | x264 | commit `b35605ace3ddf7c1a5d67a2eb553f034aef41d55` | GPL-2.0+ |
+  | x265 | 4.3 | GPL-2.0+ |
+  | SVT-AV1 | 4.2.0 | BSD-3-Clause-Clear y licencia de patentes de AOMedia |
+  | VMAF | 3.2.1 | BSD-2-Clause-Patent |
+  | libvpx | 1.17.0 | BSD-3 y `PATENTS` |
+  | libwebp | 1.6.0 | BSD-3 |
+  | opus | 1.6.1 | BSD-3 |
+  | dav1d | 1.5.4 | BSD-2 |
+  | libvpl | 2.16.0 | MIT |
+  | lamer, una variante de LAME | 3.101.0 | LGPL |
+  | libiconv | — | LGPL |
+  | zlib | — | Zlib |
+  | `libgcc`, `libstdc++` y `libwinpthread` | — | GCC Runtime Library Exception y licencias de MinGW-w64 |
+
+- **Cómo hay que tratarla:** como lleva x264 y x265, que son GPL, conviene tratar el conjunto como **GPL v3** (FFmpeg LGPL v3+ más GPL-2.0+). **Es compatible** con la licencia del editor, que también es GPL v3. Lo que falta no es cambiar de licencia, sino **cumplirla**:
+  1. **Textos de licencia y avisos:** poner en el instalador los de FFmpeg (LGPL v3, más la GPL), x264, x265 y el resto de la tabla, junto a `av.libs`.
+  2. **Fuente correspondiente:** ofrecerla en el mismo sitio que el instalador (GPL v3 §6 d). Es decir:
+     - las fuentes de la tabla, en las versiones exactas;
+     - los scripts de pyav-ffmpeg `9.0.2-1` (`pkg.py`, `build-ffmpeg.py`, `patches/`);
+     - la fuente de PyAV `v19.0.2`.
+  3. **No impedir la sustitución de las DLL:** ya se cumple, porque son DLL sueltas y sin modificar.
+- **Las copias de OpenCV y Chromium son LGPL 2.1** y ya llevan su texto de licencia. Falta **ofrecer su fuente** (LGPL 2.1 §6), o al menos el enlace exacto a la versión usada:
+  - en OpenCV, la del proyecto opencv-python 4.14.0.94;
+  - en Electron, la de Chromium y de su FFmpeg para la 44.9.2.
+- **Alternativa para quitar la copia de PyAV:** evitar que `faster-whisper` importe `av`. Exigiría tocar o sustituir ese paquete y volver a validar la transcripción. Queda anotada; no se ha probado.
+
+**Fuente y avisos preparados (2026-12-02):** `pyav-ffmpeg-9.0.2-1-fuente-completa.tar` pesa 90 296 320 B (SHA-256 `76d8b77d1c5e8ceb7ff48ac80a2ea1a7682663bae945f3508aacc69755bb00fe`). Contiene:
+- **17 archivos de fuente**, que suman 89 901 099 B. Su verificación:
+  - **14 coinciden** con el SHA-256 de `pkg.py` o de PyPI.
+  - **lamer:** su SHA-256 no coincide, porque el repositorio se renombró a `bwlame` y GitHub genera el archivo con otra carpeta raíz. Su `.tar` es idéntico byte a byte al de la etiqueta `v3.101.0` (commit `3ffd14f5…`).
+  - **libiconv 1.19 y el archivo de pyav-ffmpeg** no tienen huella de referencia.
+- **`THIRD-PARTY-NOTICES-PyAV.txt`:** 313 994 B, 20 piezas y 31 textos. Lo genera `generar_avisos_pyav.py`, que va dentro del paquete.
+- **`LEEME.md`**, `binarios-av.libs.sha256` (las 23 DLL de la 0.19.1), la GPL v3 y `SHA256SUMS`.
+- **No se ha recompilado nada para comprobarlo.** Se cotejaron las versiones con las propias DLL; x265 dice `4.3+1-e9b8812`, igual que el `x265Version.txt` de su fuente.
+
+**Pendiente:**
+1. adjuntar ese `.tar` a la Release `v0.19.1`, junto al instalador;
+2. que `stage_installer.py` copie `THIRD-PARTY-NOTICES-PyAV.txt` junto a `av.libs` en la próxima versión del instalador;
+3. ofrecer las fuentes de OpenCV y Chromium.
 
 ### Obligaciones al distribuir el instalador (resumen para la revisión legal)
 | Obligación | Origen | Estado |
@@ -98,6 +160,8 @@ Repositorio y commit exactos de cada una: ETAPA4 §18.2. La licencia es la regis
 | Reproducir los avisos de copyright y las licencias de las bibliotecas permisivas (BSD, MIT, ISC, Zlib, Apache-2.0 con su NOTICE, MPL-2.0…) | Cada licencia | ✔ `THIRD-PARTY-NOTICES.txt` (generado; revisión manual de 4 bibliotecas pendiente) |
 | Textos de la biblioteca de tiempo de ejecución de GCC (`libgcc`, `libstdc++`, `libgomp`), con la GCC Runtime Library Exception | Licencia de GCC | ✔ Incluido en la sección 38 de `tools\ffmpeg\THIRD-PARTY-NOTICES.txt` (v3.1) |
 | Licencias de patentes que algunas bibliotecas traen consigo (`PATENTS` de libvpx, aviso de AMD en AMF) | Cada biblioteca | Incluidas en los avisos; **revisión legal pendiente** |
+| FFmpeg de PyAV (`av.libs`: FFmpeg 9.0.2 LGPL v3+, con x264 y x265 GPL-2.0+): textos de licencia y fuente correspondiente | GPL v3 §4–§6; LGPL v3 | ◐ **Preparado, sin publicar:** `pyav-ffmpeg-9.0.2-1-fuente-completa.tar` y `THIRD-PARTY-NOTICES-PyAV.txt`. Falta adjuntarlos a la Release y añadir los avisos al instalador. La 0.19.1 publicada no los lleva (ver [Otras copias de FFmpeg](#otras-copias-de-ffmpeg-en-el-instalador)) |
+| FFmpeg de OpenCV y de Chromium (LGPL 2.1): ofrecer su fuente | LGPL 2.1 §6 | Texto de licencia ✔; **fuente o enlace exacto pendiente** |
 | Posibles licencias de patentes de H.264, H.265 y AAC | Legislación de cada país | **Revisión legal pendiente** (ver abajo) |
 
 ### Pendientes de revisión especializada

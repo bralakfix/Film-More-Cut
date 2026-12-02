@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **Licencias de FFmpeg (2026-12-02):**
+  - **Receta de compilación:** nueva carpeta `ffmpeg-compilacion/` con los scripts, la configuración y el registro de la compilación del FFmpeg propio. Los archivos son idénticos a los del `.tar` de la Release.
+  - **Otras copias de FFmpeg en el instalador:** `LICENCIAS.md` documenta las que vienen dentro de dependencias:
+    - **PyAV**, con FFmpeg 9.0.2 más x264 y x265, que son GPL. Sin avisos ni fuente en la 0.19.1;
+    - **OpenCV y Chromium**, LGPL 2.1, a las que les falta la fuente.
+  - **Inventario de licencias:** `gen_licenses.py` anota los binarios que llevan `av` y `opencv-contrib-python-headless`.
+  - **Fuente y avisos de PyAV:** preparados fuera del repositorio (`pyav-ffmpeg-9.0.2-1-fuente-completa.tar`), pero sin publicar ni incluir todavía en el instalador.
+
 ## 0.19.1 — 2026-11-30 · Nuevo nombre: Film-More-Cut
 
 - **El programa pasa a llamarse Film-More-Cut** (antes «Editor IA»):

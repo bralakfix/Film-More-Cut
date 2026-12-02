@@ -1,0 +1,29 @@
+ADDINS_STR=8.1
+AR=x86_64-w64-mingw32-gcc-ar
+CC=x86_64-w64-mingw32-gcc
+CFLAGS=-static-libgcc -static-libstdc++ -I/opt/ffbuild/include -O2 -pipe -D_FORTIFY_SOURCE=2 -fstack-protector-strong
+CXX=x86_64-w64-mingw32-g++
+CXXFLAGS=-static-libgcc -static-libstdc++ -I/opt/ffbuild/include -O2 -pipe -D_FORTIFY_SOURCE=2 -fstack-protector-strong
+FFBUILD_CMAKE_TOOLCHAIN=/toolchain.cmake
+FFBUILD_CROSS_PREFIX=x86_64-w64-mingw32-
+FFBUILD_DESTDIR=/opt/ffdest
+FFBUILD_DESTPREFIX=/opt/ffdest/opt/ffbuild
+FFBUILD_PREFIX=/opt/ffbuild
+FFBUILD_RUST_TARGET=x86_64-pc-windows-gnu
+FFBUILD_TARGET_FLAGS=--pkg-config=pkg-config --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32
+FFBUILD_TOOLCHAIN=x86_64-w64-mingw32
+FFVER=801
+FF_CFLAGS=
+FF_CONFIGURE=--enable-gpl --enable-version3 --disable-debug --disable-network --disable-schannel --disable-ffplay --disable-indevs --enable-indev=lavfi --disable-outdevs --disable-vulkan --disable-opencl --disable-cuda-llvm --disable-vaapi --enable-libx264 --enable-libx265 --enable-libvpx --enable-libopus --enable-libmp3lame --enable-libass --enable-libfreetype --enable-libharfbuzz --enable-libfribidi --enable-fontconfig --enable-libvidstab --enable-librubberband --enable-libzimg --enable-libdav1d --enable-librsvg --enable-libsnappy --enable-ffnvcodec --enable-nvenc --enable-amf --enable-libvpl --enable-zlib --enable-lzma --enable-iconv --disable-libzvbi --disable-libaribb24 --disable-libaribcaption --disable-libjxl --disable-demuxer=dash --disable-demuxer=imf --disable-w32threads --enable-pthreads --enable-iconv --enable-libxml2 --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-zlib --enable-libdav1d --enable-lzma --enable-amf --enable-ffnvcodec --disable-cuda-llvm --enable-libass --enable-libmp3lame --enable-libopus --enable-librsvg --enable-libvpx --enable-libvpl --enable-librubberband --enable-libsnappy --enable-libvidstab --enable-libx264 --enable-libx265 --enable-libzimg
+FF_CXXFLAGS=
+FF_LDEXEFLAGS=
+FF_LDFLAGS=-pthread
+FF_LIBS=-lgomp
+LD=x86_64-w64-mingw32-ld
+LDFLAGS=-static-libgcc -static-libstdc++ -L/opt/ffbuild/lib -O2 -pipe -fstack-protector-strong
+NM=x86_64-w64-mingw32-gcc-nm
+PKG_CONFIG=pkg-config
+PKG_CONFIG_LIBDIR=/opt/ffbuild/lib/pkgconfig:/opt/ffbuild/share/pkgconfig
+RANLIB=x86_64-w64-mingw32-gcc-ranlib
+TARGET=win64
+VARIANT=editoria
